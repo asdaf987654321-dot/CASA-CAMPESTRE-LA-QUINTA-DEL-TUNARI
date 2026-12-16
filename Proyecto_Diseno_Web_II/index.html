@@ -11,7 +11,7 @@ Pruebas
 
   <header class="header">
     <h1> La Quinta del Tunari</h1>
-    <button id="btnMiReserva">🛒 Mi Reserva <span id="contadorReserva">0</span></button>
+    <button id="btnMiReserva"> Mi Reserva <span id="contadorReserva">0</span></button>
   </header>
 
   <main class="main">
@@ -20,7 +20,63 @@ Pruebas
       <h2>Nuestros Servicios</h2>
       <p>Descubre los servicios gastronómicos, recreativos y de eventos que ofrece nuestra casa campestre.</p>
     </section>
+    <!-- ================= FILTROS DE BÚSQUEDA (RF01 - HU02) ================= -->
+    <section class="filtros">
+    <h2>Buscar y filtrar servicios</h2>
 
+    <div class="filtros-grid">
+        <div class="filtro-item">
+        <label for="filtroTexto">Buscar por nombre o código</label>
+        <input type="text" id="filtroTexto" placeholder="Ej: Piscina, S003..." autocomplete="off" />
+        </div>
+
+        <div class="filtro-item">
+        <label for="filtroCategoria">Categoría</label>
+        <select id="filtroCategoria">
+            <option value="">Todas</option>
+            <option value="Gastronomía">Gastronomía</option>
+            <option value="Recreación">Recreación</option>
+            <option value="Eventos">Eventos</option>
+        </select>
+        </div>
+
+        <div class="filtro-item">
+        <label for="filtroEstado">Estado</label>
+        <select id="filtroEstado">
+            <option value="">Todos</option>
+            <option value="disponible">Disponible</option>
+            <option value="agotado">Agotado</option>
+        </select>
+        </div>
+
+        <div class="filtro-item">
+        <label for="filtroPrecio">Rango de precios</label>
+        <select id="filtroPrecio">
+            <option value="">Cualquier precio</option>
+            <option value="0-50">Bs 0 - 50</option>
+            <option value="50-100">Bs 50 - 100</option>
+            <option value="100-200">Bs 100 - 200</option>
+            <option value="200-9999">Más de Bs 200</option>
+        </select>
+        </div>
+
+        <div class="filtro-item filtro-acciones">
+        <button type="button" id="btnLimpiarFiltros" class="btn-limpiar">
+            Limpiar filtros
+        </button>
+        </div>
+    </div>
+
+    <p id="contadorResultados" class="contador"></p>
+    </section>
+
+    <!-- Mensaje cuando no hay resultados -->
+    <div id="sinResultados" class="sin-resultados oculto">
+    <p>No se encontraron servicios con los filtros aplicados.</p>
+    <button type="button" id="btnRestablecer" class="btn-limpiar">
+        Ver todos los servicios
+    </button>
+    </div>
     <!-- ========== CATÁLOGO DE SERVICIOS (HU01 - RF10) ========== -->
     <section id="gridServicios" class="grid-servicios">
 
