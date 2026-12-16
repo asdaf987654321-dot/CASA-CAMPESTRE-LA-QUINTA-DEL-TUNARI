@@ -5,7 +5,6 @@
 
 $(document).ready(function () {
 
-  // ---------- Referencias ----------
   const $tarjetas      = $("#gridServicios .card");
   const $filtroTexto   = $("#filtroTexto");
   const $filtroCat     = $("#filtroCategoria");
@@ -15,43 +14,38 @@ $(document).ready(function () {
   const $sinResult     = $("#sinResultados");
   const totalServicios = $tarjetas.length;
 
-  // ---------- Función principal de filtrado ----------
   function aplicarFiltros() {
-    const texto     = $filtroTexto.val().trim().toLowerCase();
-    const categoria = $filtroCat.val();
-    const estado    = $filtroEstado.val();
-    const rango     = $filtroPrecio.val();
+    const texto     = ($filtroTexto.val() || "").trim().toLowerCase();
+    const categoria = $filtroCat.val() || "";
+    const estado    = $filtroEstado.val() || "";
+    const rango     = $filtroPrecio.val() || "";
 
     let visibles = 0;
 
     $tarjetas.each(function () {
       const $card = $(this);
 
-      const codigo  = ($card.data("codigo")    || "").toString().toLowerCase();
-      const nombre  = ($card.data("nombre")    || "").toString().toLowerCase();
-      const cat     = ($card.data("categoria") || "").toString();
-      const est     = ($card.data("estado")    || "").toString();
-      const precio  = parseFloat($card.data("precio")) || 0;
+      const codigo = ($card.attr("data-codigo")    || "").toLowerCase();
+      const nombre = ($card.attr("data-nombre")    || "").toLowerCase();
+      const cat    = ($card.attr("data-categoria") || "");
+      const est    = ($card.attr("data-estado")    || "");
+      const precio = parseFloat($card.attr("data-precio")) || 0;
 
-      // 1) Texto: nombre o código
       const okTexto = texto === "" ||
-                      nombre.includes(texto) ||
-                      codigo.includes(texto);
+                      nombre.indexOf(texto) !== -1 ||
+                      codigo.indexOf(texto) !== -1;
 
-      // 2) Categoría
-      const okCat = categoria === "" || cat === categoria;
+      const okCat    = categoria === "" || cat === categoria;
+      const okEstado = estado === ""    || est === estado;
 
-      // 3) Estado
-      const okEstado = estado === "" || est === estado;
-
-      // 4) Rango de precios
       let okPrecio = true;
       if (rango !== "") {
-        const [min, max] = rango.split("-").map(Number);
+        const partes = rango.split("-");
+        const min = parseFloat(partes[0]);
+        const max = parseFloat(partes[1]);
         okPrecio = precio >= min && precio <= max;
       }
 
-      // Mostrar u ocultar
       if (okTexto && okCat && okEstado && okPrecio) {
         $card.removeClass("oculto");
         visibles++;
@@ -60,23 +54,20 @@ $(document).ready(function () {
       }
     });
 
-    // Contador y mensaje vacío
     if (visibles === 0) {
       $sinResult.removeClass("oculto");
       $contador.text("No se encontraron servicios.");
     } else {
       $sinResult.addClass("oculto");
-      $contador.text(`Mostrando ${visibles} de ${totalServicios} servicios.`);
+      $contador.text("Mostrando " + visibles + " de " + totalServicios + " servicios.");
     }
   }
 
-  // ---------- Eventos dinámicos ----------
-  $filtroTexto.on("input", aplicarFiltros);       // búsqueda en tiempo real
+  $filtroTexto.on("input", aplicarFiltros);
   $filtroCat.on("change", aplicarFiltros);
   $filtroEstado.on("change", aplicarFiltros);
   $filtroPrecio.on("change", aplicarFiltros);
 
-  // ---------- Limpiar filtros ----------
   function limpiarFiltros() {
     $filtroTexto.val("");
     $filtroCat.val("");
@@ -88,7 +79,5 @@ $(document).ready(function () {
   $("#btnLimpiarFiltros").on("click", limpiarFiltros);
   $("#btnRestablecer").on("click", limpiarFiltros);
 
-  // ---------- Inicialización ----------
   aplicarFiltros();
-
 });
