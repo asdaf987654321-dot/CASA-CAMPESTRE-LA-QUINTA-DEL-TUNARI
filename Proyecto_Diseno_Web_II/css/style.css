@@ -14,8 +14,28 @@ body {
   color: #fff;
   padding: 1rem 2rem;
   box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .header h1 { font-size: 1.4rem; }
+#btnMiReserva {
+  background: #1b5e20;
+  color: #fff;
+  border: 1px solid #4caf50;
+  padding: .45rem .9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: .9rem;
+}
+#contadorReserva {
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 50%;
+  padding: 1px 7px;
+  font-weight: 700;
+  margin-left: 4px;
+}
 
 /* ===== MAIN ===== */
 .main {
@@ -47,7 +67,6 @@ body {
 }
 .card.agotado { opacity: .65; }
 
-/* ===== IMAGEN DE LA TARJETA ===== */
 .card-img {
   width: 100%;
   height: 170px;
@@ -55,13 +74,10 @@ body {
   display: block;
   opacity: 0;
   transition: opacity .4s ease;
-  background: #e0e0e0; /* se ve mientras carga */
+  background: #e0e0e0;
 }
-.card-img.img-cargada {
-  opacity: 1;
-}
+.card-img.img-cargada { opacity: 1; }
 
-/* ===== PLACEHOLDER DE FALLBACK (si la imagen falla) ===== */
 .img-placeholder {
   width: 100%;
   height: 170px;
@@ -104,6 +120,21 @@ body {
   margin-top: .4rem;
 }
 
+/* ===== BOTÓN AGREGAR ===== */
+.btn-agregar {
+  width: 100%;
+  margin-top: .6rem;
+  padding: .5rem;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-agregar:hover { background: #1b5e20; }
+.btn-agregar:disabled { background: #999; cursor: not-allowed; }
 
 /* ===== RESPONSIVO ===== */
 @media (max-width: 600px) {
@@ -120,32 +151,27 @@ body {
   margin-bottom: 1.5rem;
   box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
-
 .filtros h2 {
   color: #2e7d32;
   font-size: 1.15rem;
   margin-bottom: .9rem;
 }
-
 .filtros-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: .9rem;
   align-items: end;
 }
-
 .filtro-item {
   display: flex;
   flex-direction: column;
   gap: .35rem;
 }
-
 .filtro-item label {
   font-size: .82rem;
   font-weight: 600;
   color: #555;
 }
-
 .filtro-item input,
 .filtro-item select {
   padding: .55rem .7rem;
@@ -156,16 +182,13 @@ body {
   background: #fff;
   transition: border-color .2s, box-shadow .2s;
 }
-
 .filtro-item input:focus,
 .filtro-item select:focus {
   outline: none;
   border-color: #2e7d32;
   box-shadow: 0 0 0 3px rgba(46,125,50,.15);
 }
-
 .filtro-acciones { justify-content: flex-end; }
-
 .btn-limpiar {
   padding: .55rem 1rem;
   border: 1px solid #2e7d32;
@@ -177,23 +200,18 @@ body {
   cursor: pointer;
   transition: background .2s, color .2s;
 }
-
 .btn-limpiar:hover {
   background: #2e7d32;
   color: #fff;
 }
-
 .contador {
   margin-top: .8rem;
   font-size: .85rem;
   color: #777;
   font-style: italic;
 }
-
-/* Ocultar tarjetas filtradas */
 .card.oculto { display: none; }
 
-/* Mensaje sin resultados */
 .sin-resultados {
   background: #fff;
   border-radius: 12px;
@@ -203,7 +221,6 @@ body {
   margin-top: 1rem;
 }
 .sin-resultados p { margin-bottom: 1rem; color: #555; }
-
 .oculto { display: none; }
 
 @media (max-width: 600px) {
@@ -211,3 +228,56 @@ body {
   .filtro-acciones { justify-content: stretch; }
   .btn-limpiar { width: 100%; }
 }
+
+/* ================= PANEL DE RESERVA (RF04) ================= */
+.panel-reserva {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.panel-reserva h2 {
+  color: #2e7d32;
+  font-size: 1.15rem;
+  margin-bottom: .8rem;
+}
+
+.item-reserva {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  padding: .6rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: .9rem;
+}
+.item-reserva .mas,
+.item-reserva .menos {
+  padding: .2rem .6rem;
+  border: 1px solid #2e7d32;
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.item-reserva .mas:hover { background: #2e7d32; color: #fff; }
+.item-reserva .eliminar {
+  padding: .2rem .6rem;
+  border: 1px solid #d32f2f;
+  background: #fff;
+  color: #d32f2f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.item-reserva .eliminar:hover { background: #d32f2f; color: #fff; }
+
+.totales {
+  background: #f4f7f4;
+  border-radius: 10px;
+  padding: .8rem 1rem;
+  margin-top: .8rem;
+  font-size: .92rem;
+}
+.totales p { margin: .25rem 0; }
+.totales strong { color: #2e7d32; font-size: 1.05rem; }

@@ -1,4 +1,3 @@
-Pruebas
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,7 +10,7 @@ Pruebas
 
   <header class="header">
     <h1> La Quinta del Tunari</h1>
-    <button id="btnMiReserva"> Mi Reserva <span id="contadorReserva">0</span></button>
+    <button id="btnMiReserva">🛒 Mi Reserva <span id="contadorReserva">0</span></button>
   </header>
 
   <main class="main">
@@ -20,66 +19,69 @@ Pruebas
       <h2>Nuestros Servicios</h2>
       <p>Descubre los servicios gastronómicos, recreativos y de eventos que ofrece nuestra casa campestre.</p>
     </section>
+
     <!-- ================= FILTROS DE BÚSQUEDA (RF01 - HU02) ================= -->
     <section class="filtros">
-    <h2>Buscar y filtrar servicios</h2>
+      <h2>Buscar y filtrar servicios</h2>
 
-    <div class="filtros-grid">
+      <div class="filtros-grid">
         <div class="filtro-item">
-        <label for="filtroTexto">Buscar por nombre o código</label>
-        <input type="text" id="filtroTexto" placeholder="Ej: Piscina, S003..." autocomplete="off" />
+          <label for="filtroTexto">Buscar por nombre o código</label>
+          <input type="text" id="filtroTexto" placeholder="Ej: Piscina, S003..." autocomplete="off" />
         </div>
 
         <div class="filtro-item">
-        <label for="filtroCategoria">Categoría</label>
-        <select id="filtroCategoria">
+          <label for="filtroCategoria">Categoría</label>
+          <select id="filtroCategoria">
             <option value="">Todas</option>
             <option value="Gastronomía">Gastronomía</option>
             <option value="Recreación">Recreación</option>
             <option value="Eventos">Eventos</option>
-        </select>
+          </select>
         </div>
 
         <div class="filtro-item">
-        <label for="filtroEstado">Estado</label>
-        <select id="filtroEstado">
+          <label for="filtroEstado">Estado</label>
+          <select id="filtroEstado">
             <option value="">Todos</option>
             <option value="disponible">Disponible</option>
             <option value="agotado">Agotado</option>
-        </select>
+          </select>
         </div>
 
         <div class="filtro-item">
-        <label for="filtroPrecio">Rango de precios</label>
-        <select id="filtroPrecio">
+          <label for="filtroPrecio">Rango de precios</label>
+          <select id="filtroPrecio">
             <option value="">Cualquier precio</option>
             <option value="0-50">Bs 0 - 50</option>
             <option value="50-100">Bs 50 - 100</option>
             <option value="100-200">Bs 100 - 200</option>
             <option value="200-9999">Más de Bs 200</option>
-        </select>
+          </select>
         </div>
 
         <div class="filtro-item filtro-acciones">
-        <button type="button" id="btnLimpiarFiltros" class="btn-limpiar">
+          <button type="button" id="btnLimpiarFiltros" class="btn-limpiar">
             Limpiar filtros
-        </button>
+          </button>
         </div>
-    </div>
+      </div>
 
-    <p id="contadorResultados" class="contador"></p>
+      <p id="contadorResultados" class="contador"></p>
     </section>
 
     <!-- Mensaje cuando no hay resultados -->
     <div id="sinResultados" class="sin-resultados oculto">
-    <p>No se encontraron servicios con los filtros aplicados.</p>
-    <button type="button" id="btnRestablecer" class="btn-limpiar">
+      <p>No se encontraron servicios con los filtros aplicados.</p>
+      <button type="button" id="btnRestablecer" class="btn-limpiar">
         Ver todos los servicios
-    </button>
+      </button>
     </div>
+
     <!-- ========== CATÁLOGO DE SERVICIOS (HU01 - RF10) ========== -->
     <section id="gridServicios" class="grid-servicios">
 
+      <!-- Tarjeta S001 -->
       <article class="card"
         data-codigo="S001"
         data-nombre="Almuerzo Familiar"
@@ -100,9 +102,11 @@ Pruebas
           <p class="card-meta">S001 · Gastronomía</p>
           <p class="card-precio">Bs 45.00</p>
           <p class="card-cupos">Cupos: <span class="num-cupos">50</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
         </div>
       </article>
 
+      <!-- Tarjeta S002 -->
       <article class="card"
         data-codigo="S002"
         data-nombre="Parrillada Completa"
@@ -123,9 +127,11 @@ Pruebas
           <p class="card-meta">S002 · Gastronomía</p>
           <p class="card-precio">Bs 180.00</p>
           <p class="card-cupos">Cupos: <span class="num-cupos">10</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
         </div>
       </article>
 
+      <!-- Tarjeta S003 -->
       <article class="card"
         data-codigo="S003"
         data-nombre="Acceso Piscina"
@@ -146,9 +152,11 @@ Pruebas
           <p class="card-meta">S003 · Recreación</p>
           <p class="card-precio">Bs 25.00</p>
           <p class="card-cupos">Cupos: <span class="num-cupos">80</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
         </div>
       </article>
 
+      <!-- Tarjeta S004 -->
       <article class="card"
         data-codigo="S004"
         data-nombre="Paquete Cumpleaños"
@@ -169,9 +177,11 @@ Pruebas
           <p class="card-meta">S004 · Eventos</p>
           <p class="card-precio">Bs 850.00</p>
           <p class="card-cupos">Cupos: <span class="num-cupos">3</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
         </div>
       </article>
 
+      <!-- Tarjeta S005 -->
       <article class="card"
         data-codigo="S005"
         data-nombre="Cancha de Fútbol"
@@ -192,9 +202,11 @@ Pruebas
           <p class="card-meta">S005 · Recreación</p>
           <p class="card-precio">Bs 60.00</p>
           <p class="card-cupos">Cupos: <span class="num-cupos">8</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
         </div>
       </article>
 
+      <!-- Tarjeta S010 (agotada) -->
       <article class="card agotado"
         data-codigo="S010"
         data-nombre="Paseo a Caballo"
@@ -216,10 +228,25 @@ Pruebas
           <p class="card-precio">Bs 40.00</p>
           <p class="card-cupos">Cupos: <span class="num-cupos">0</span></p>
           <span class="etiqueta-agotado">Agotado</span>
+          <button class="btn-agregar" type="button" disabled>Agotado</button>
         </div>
       </article>
 
     </section>
+
+    <!-- ========== PANEL DE RESERVA Y TOTALES (RF04) ========== -->
+    <aside id="panelReserva" class="panel-reserva">
+      <h2>🛒 Mi Reserva (<span id="contadorPanel">0</span>)</h2>
+
+      <div id="listaReserva"></div>
+
+      <div class="totales">
+        <p>Subtotal: <span id="subtotal">Bs 0.00</span></p>
+        <p>Descuento 10% (mayor a Bs 500): <span id="descuento">- Bs 0.00</span></p>
+        <p><strong>TOTAL: <span id="total">Bs 0.00</span></strong></p>
+      </div>
+    </aside>
+
   </main>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
