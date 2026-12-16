@@ -8,7 +8,6 @@ body {
   line-height: 1.5;
 }
 
-/* ===== HEADER ===== */
 .header {
   background: #2e7d32;
   color: #fff;
@@ -37,7 +36,6 @@ body {
   margin-left: 4px;
 }
 
-/* ===== MAIN ===== */
 .main {
   padding: 1.5rem 2rem;
   max-width: 1400px;
@@ -46,14 +44,12 @@ body {
 .intro h2 { color: #2e7d32; margin-bottom: .3rem; }
 .intro p  { color: #555; margin-bottom: 1.2rem; }
 
-/* ===== GRID DE SERVICIOS ===== */
 .grid-servicios {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.2rem;
 }
 
-/* ===== TARJETA ===== */
 .card {
   background: #fff;
   border-radius: 12px;
@@ -72,7 +68,7 @@ body {
   height: 170px;
   object-fit: cover;
   display: block;
-  opacity: 0;
+  opacity: 1;
   transition: opacity .4s ease;
   background: #e0e0e0;
 }
@@ -94,7 +90,6 @@ body {
   padding: .5rem;
 }
 
-/* ===== CUERPO DE LA TARJETA ===== */
 .card-body { padding: .9rem; }
 .card-body h3 {
   color: #2e7d32;
@@ -109,7 +104,6 @@ body {
 }
 .card-cupos { font-size: .85rem; color: #555; }
 
-/* ===== ETIQUETA AGOTADO ===== */
 .etiqueta-agotado {
   display: inline-block;
   background: #d32f2f;
@@ -120,7 +114,6 @@ body {
   margin-top: .4rem;
 }
 
-/* ===== BOTÓN AGREGAR ===== */
 .btn-agregar {
   width: 100%;
   margin-top: .6rem;
@@ -136,14 +129,13 @@ body {
 .btn-agregar:hover { background: #1b5e20; }
 .btn-agregar:disabled { background: #999; cursor: not-allowed; }
 
-/* ===== RESPONSIVO ===== */
+
 @media (max-width: 600px) {
   .main { padding: 1rem; }
   .grid-servicios { grid-template-columns: 1fr; }
   .card-img, .img-placeholder { height: 200px; }
 }
 
-/* ================= FILTROS DE BÚSQUEDA ================= */
 .filtros {
   background: #fff;
   border-radius: 12px;
@@ -229,7 +221,6 @@ body {
   .btn-limpiar { width: 100%; }
 }
 
-/* ================= PANEL DE RESERVA (RF04) ================= */
 .panel-reserva {
   background: #fff;
   border-radius: 12px;

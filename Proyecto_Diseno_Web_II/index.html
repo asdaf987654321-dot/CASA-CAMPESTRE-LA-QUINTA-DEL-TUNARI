@@ -20,10 +20,8 @@
       <p>Descubre los servicios gastronómicos, recreativos y de eventos que ofrece nuestra casa campestre.</p>
     </section>
 
-    <!-- ================= FILTROS DE BÚSQUEDA (RF01 - HU02) ================= -->
     <section class="filtros">
       <h2>Buscar y filtrar servicios</h2>
-
       <div class="filtros-grid">
         <div class="filtro-item">
           <label for="filtroTexto">Buscar por nombre o código</label>
@@ -70,7 +68,6 @@
       <p id="contadorResultados" class="contador"></p>
     </section>
 
-    <!-- Mensaje cuando no hay resultados -->
     <div id="sinResultados" class="sin-resultados oculto">
       <p>No se encontraron servicios con los filtros aplicados.</p>
       <button type="button" id="btnRestablecer" class="btn-limpiar">
@@ -90,9 +87,9 @@
         data-precio="45.00"
         data-cupos="50"
         data-descripcion="Almuerzo completo para 4 personas con entrada, segundo y postre."
-        data-img="img/servicios/almuerzo-familiar.jpg">
+        data-img="img/servicios/almuerzo.jpeg">
 
-        <img src="img/servicios/almuerzo-familiar.jpg"
+        <img src="img/servicios/almuerzo.jpeg"
              alt="Almuerzo Familiar"
              class="card-img"
              loading="lazy" />
@@ -115,9 +112,9 @@
         data-precio="180.00"
         data-cupos="10"
         data-descripcion="Parrillada para 4 personas, carbón incluido."
-        data-img="img/servicios/parrillada-completa.jpg">
+        data-img="img/servicios/parrilla.jpeg">
 
-        <img src="img/servicios/parrillada-completa.jpg"
+        <img src="img/servicios/parrilla.jpeg"
              alt="Parrillada Completa"
              class="card-img"
              loading="lazy" />
@@ -140,9 +137,9 @@
         data-precio="25.00"
         data-cupos="80"
         data-descripcion="Acceso a piscina durante todo el día."
-        data-img="img/servicios/acceso-piscina.jpg">
+        data-img="img/servicios/piscina.jpeg">
 
-        <img src="img/servicios/acceso-piscina.jpg"
+        <img src="img/servicios/piscina.jpeg"
              alt="Acceso Piscina"
              class="card-img"
              loading="lazy" />
@@ -165,9 +162,9 @@
         data-precio="850.00"
         data-cupos="3"
         data-descripcion="Salón decorado, torta, refrigerio y animación por 3 horas."
-        data-img="img/servicios/paquete-cumpleanos.jpg">
+        data-img="img/servicios/cumpleaños.jpeg">
 
-        <img src="img/servicios/paquete-cumpleanos.jpg"
+        <img src="img/servicios/cumpleaños.jpeg"
              alt="Paquete Cumpleaños"
              class="card-img"
              loading="lazy" />
@@ -190,9 +187,9 @@
         data-precio="60.00"
         data-cupos="8"
         data-descripcion="Alquiler de cancha de grass sintético por 1 hora."
-        data-img="img/servicios/cancha-futbol.jpg">
+        data-img="img/servicios/futbol.jpeg">
 
-        <img src="img/servicios/cancha-futbol.jpg"
+        <img src="img/servicios/futbol.jpeg"
              alt="Cancha de Fútbol"
              class="card-img"
              loading="lazy" />
@@ -215,9 +212,9 @@
         data-precio="40.00"
         data-cupos="0"
         data-descripcion="Paseo guiado de 30 minutos por los alrededores."
-        data-img="img/servicios/paseo-caballo.jpg">
+        data-img="img/servicios/paseocaballo.jpeg">
 
-        <img src="img/servicios/paseo-caballo.jpg"
+        <img src="img/servicios/paseocaballo.jpeg"
              alt="Paseo a Caballo"
              class="card-img"
              loading="lazy" />
@@ -248,6 +245,32 @@
     </aside>
 
   </main>
+
+    
+  <div id="modalDetalle" class="modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+    <div class="modal-contenido">
+
+      <button id="btnCerrarModal" class="btn-cerrar" type="button" aria-label="Cerrar">✕</button>
+
+      <img id="modalImg" class="modal-img" src="" alt="" />
+
+      <h2 id="modalNombre"></h2>
+
+      <div class="modal-info">
+        <p><strong>Código:</strong>    <span id="modalCodigo"></span></p>
+        <p><strong>Categoría:</strong> <span id="modalCategoria"></span></p>
+        <p><strong>Precio:</strong>    <span id="modalPrecio"></span></p>
+        <p><strong>Cupos:</strong>     <span id="modalCupos"></span></p>
+        <p><strong>Estado:</strong>    <span id="modalEstado"></span></p>
+      </div>
+
+      <p class="modal-descripcion">
+        <strong>Descripción:</strong>
+        <span id="modalDescripcion"></span>
+      </p>
+
+    </div>
+  </div>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/javascript.js"></script>
