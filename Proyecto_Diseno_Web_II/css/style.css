@@ -104,9 +104,110 @@ body {
   margin-top: .4rem;
 }
 
+
 /* ===== RESPONSIVO ===== */
 @media (max-width: 600px) {
   .main { padding: 1rem; }
   .grid-servicios { grid-template-columns: 1fr; }
   .card-img, .img-placeholder { height: 200px; }
+}
+
+/* ================= FILTROS DE BÚSQUEDA ================= */
+.filtros {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.filtros h2 {
+  color: #2e7d32;
+  font-size: 1.15rem;
+  margin-bottom: .9rem;
+}
+
+.filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .9rem;
+  align-items: end;
+}
+
+.filtro-item {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+.filtro-item label {
+  font-size: .82rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.filtro-item input,
+.filtro-item select {
+  padding: .55rem .7rem;
+  border: 1px solid #cfd8cf;
+  border-radius: 8px;
+  font-size: .9rem;
+  color: #2c3e2c;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.filtro-item input:focus,
+.filtro-item select:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46,125,50,.15);
+}
+
+.filtro-acciones { justify-content: flex-end; }
+
+.btn-limpiar {
+  padding: .55rem 1rem;
+  border: 1px solid #2e7d32;
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 8px;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.btn-limpiar:hover {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.contador {
+  margin-top: .8rem;
+  font-size: .85rem;
+  color: #777;
+  font-style: italic;
+}
+
+/* Ocultar tarjetas filtradas */
+.card.oculto { display: none; }
+
+/* Mensaje sin resultados */
+.sin-resultados {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  margin-top: 1rem;
+}
+.sin-resultados p { margin-bottom: 1rem; color: #555; }
+
+.oculto { display: none; }
+
+@media (max-width: 600px) {
+  .filtros-grid { grid-template-columns: 1fr; }
+  .filtro-acciones { justify-content: stretch; }
+  .btn-limpiar { width: 100%; }
 }
