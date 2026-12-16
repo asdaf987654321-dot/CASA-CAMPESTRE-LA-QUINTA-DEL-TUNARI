@@ -1,0 +1,112 @@
+/* ===== RESET BÁSICO ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #f4f7f4;
+  color: #2c3e2c;
+  line-height: 1.5;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #2e7d32;
+  color: #fff;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.header h1 { font-size: 1.4rem; }
+
+/* ===== MAIN ===== */
+.main {
+  padding: 1.5rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.intro h2 { color: #2e7d32; margin-bottom: .3rem; }
+.intro p  { color: #555; margin-bottom: 1.2rem; }
+
+/* ===== GRID DE SERVICIOS ===== */
+.grid-servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+/* ===== TARJETA ===== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+.card.agotado { opacity: .65; }
+
+/* ===== IMAGEN DE LA TARJETA ===== */
+.card-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity .4s ease;
+  background: #e0e0e0; /* se ve mientras carga */
+}
+.card-img.img-cargada {
+  opacity: 1;
+}
+
+/* ===== PLACEHOLDER DE FALLBACK (si la imagen falla) ===== */
+.img-placeholder {
+  width: 100%;
+  height: 170px;
+  background: repeating-linear-gradient(
+    45deg, #e0e0e0, #e0e0e0 10px, #ececec 10px, #ececec 20px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: .85rem;
+  text-align: center;
+  border-bottom: 1px dashed #bbb;
+  padding: .5rem;
+}
+
+/* ===== CUERPO DE LA TARJETA ===== */
+.card-body { padding: .9rem; }
+.card-body h3 {
+  color: #2e7d32;
+  font-size: 1.05rem;
+  margin-bottom: .2rem;
+}
+.card-meta { font-size: .8rem; color: #888; }
+.card-precio {
+  font-weight: 700;
+  color: #d32f2f;
+  margin: .4rem 0;
+}
+.card-cupos { font-size: .85rem; color: #555; }
+
+/* ===== ETIQUETA AGOTADO ===== */
+.etiqueta-agotado {
+  display: inline-block;
+  background: #d32f2f;
+  color: #fff;
+  font-size: .75rem;
+  padding: .2rem .6rem;
+  border-radius: 12px;
+  margin-top: .4rem;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 600px) {
+  .main { padding: 1rem; }
+  .grid-servicios { grid-template-columns: 1fr; }
+  .card-img, .img-placeholder { height: 200px; }
+}
