@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f9;
+    color: #333;
+}
+
+/* Encabezado */
+
+header {
+    background-color: #123c69;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* Contenedor principal */
+
+.contenedor {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* Panel de consulta */
+
+.panel {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.panel h2 {
+    margin-bottom: 15px;
+}
+
+.panel p {
+    margin-bottom: 20px;
+}
+
+/* Botón */
+
+button {
+    background-color: #1769aa;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #0d4777;
+}
+
+button:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+}
+
+/* Mensajes */
+
+#mensaje {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.cargando {
+    color: #1769aa;
+}
+
+.error {
+    color: #c0392b;
+}
+
+.exito {
+    color: #218838;
+}
+
+/* Resultados */
+
+.resultados {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.resultados h2 {
+    margin-bottom: 20px;
+}
+
+/* Tarjetas de usuarios */
+
+.tarjeta {
+    background-color: #f5f8fc;
+    border-left: 5px solid #1769aa;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 5px;
+}
+
+.tarjeta h3 {
+    color: #123c69;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    margin: 5px 0;
+}
+
+.inicial {
+    color: #777;
+}
+
+/* Pie de página */
+
+footer {
+    background-color: #123c69;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 600px) {
+
+    .contenedor {
+        width: 95%;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    .panel,
+    .resultados {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+}

@@ -1,11 +1,16 @@
 /* =========================================================
    LA QUINTA DEL TUNARI - javascript.js
-   RF01: Búsqueda y filtros dinámicos (HU02)
-   RF02 + RF03 + RF04: Reserva, cantidades y totales
+   RF01: Busqueda y filtros dinamicos (HU02)
+   RF02: Agregar servicios a la reserva (HU04)
+   RF03: Ajustar cantidades (HU05)
+   RF04: Calculo de subtotal, descuento y total (HU06)
    ========================================================= */
 
 $(document).ready(function () {
 
+  /* =======================================================
+     FILTROS (T02 / HU02)
+     ======================================================= */
   const $tarjetas      = $("#gridServicios .card");
   const $filtroTexto   = $("#filtroTexto");
   const $filtroCat     = $("#filtroCategoria");
@@ -79,32 +84,75 @@ $(document).ready(function () {
 
   $("#btnLimpiarFiltros").on("click", limpiarFiltros);
   $("#btnRestablecer").on("click", limpiarFiltros);
-
   aplicarFiltros();
 
   /* =======================================================
-     RF02 + RF03 + RF04 - RESERVA, CANTIDADES Y TOTALES
+     RESERVA (T04 + T05 + T06)
      ======================================================= */
-
   let reserva = JSON.parse(localStorage.getItem('reserva')) || [];
 
-  // RF02: Agregar servicio a la reserva
+  /* ---------- TOAST: notificacion flotante ---------- */
+  function mostrarToast(mensaje, tipo) {
+    tipo = tipo || "ok";
+    const $toast = $('<div class="toast"></div>')
+      .addClass("toast-" + tipo)
+      .text(mensaje);
+    $('body').append($toast);
+    setTimeout(function () { $toast.addClass("toast-visible"); }, 10);
+    setTimeout(function () {
+      $toast.removeClass("toast-visible");
+      setTimeout(function () { $toast.remove(); }, 300);
+    }, 2200);
+  }
+
+  /* ---------- Actualizar estado de botones ---------- */
+  function actualizarBotones() {
+    $('#gridServicios .card').each(function () {
+      const $card  = $(this);
+      const codigo = $card.attr('data-codigo');
+      const cupos  = parseInt($card.attr('data-cupos'), 10) || 0;
+      const estado = $card.attr('data-estado');
+      const $btn   = $card.find('.btn-agregar');
+
+      if (estado === 'agotado' || cupos === 0) {
+        $btn.prop('disabled', true).text('Agotado');
+        return;
+      }
+
+      const enReserva = reserva.find(function (i) { return i.codigo === codigo; });
+      if (enReserva && enReserva.cantidad >= cupos) {
+        $btn.prop('disabled', true).text('Cupo maximo alcanzado');
+      } else {
+        $btn.prop('disabled', false).text('+ Agregar');
+      }
+    });
+  }
+
+  /* ---------- T04 / HU04: Agregar servicio ---------- */
   $(document).on('click', '.btn-agregar', function (e) {
     e.stopPropagation();
-    const $c = $(this).closest('.card');
+    const $btn   = $(this);
+    const $c     = $btn.closest('.card');
     const codigo = $c.attr('data-codigo');
-    const cupos = parseInt($c.attr('data-cupos'), 10);
+    const cupos  = parseInt($c.attr('data-cupos'), 10) || 0;
     const estado = $c.attr('data-estado');
 
+    // 1) Validar agotado
     if (estado === 'agotado' || cupos <= 0) {
-      alert('Este servicio está agotado.');
+      mostrarToast('Este servicio esta agotado', 'error');
       return;
     }
 
-    const existente = reserva.find(i => i.codigo === codigo);
+    // 2) Agregar o incrementar
+    const existente = reserva.find(function (i) { return i.codigo === codigo; });
+
     if (existente) {
-      if (existente.cantidad < cupos) existente.cantidad++;
-      else { alert('No puedes superar los cupos disponibles.'); return; }
+      if (existente.cantidad >= cupos) {
+        mostrarToast('Ya alcanzaste el maximo de cupos', 'warn');
+        return;
+      }
+      existente.cantidad++;
+      mostrarToast(existente.nombre + ' (x' + existente.cantidad + ')', 'ok');
     } else {
       reserva.push({
         codigo: codigo,
@@ -113,43 +161,55 @@ $(document).ready(function () {
         cupos: cupos,
         cantidad: 1
       });
+      mostrarToast($c.attr('data-nombre') + ' agregado', 'ok');
     }
+
+    // 3) Feedback en el boton
+    const textoOriginal = $btn.text();
+    $btn.text('Agregado').prop('disabled', true);
+    setTimeout(function () {
+      $btn.text(textoOriginal).prop('disabled', false);
+      actualizarBotones();
+    }, 900);
+
     renderReserva();
   });
 
-  // Render de la reserva
+  /* ---------- Render de la reserva ---------- */
   function renderReserva() {
     const $lista = $('#listaReserva').empty();
 
     if (reserva.length === 0) {
-      $lista.html('<p>Tu reserva está vacía.</p>');
+      $lista.html('<p>Tu reserva esta vacia.</p>');
     } else {
-      reserva.forEach((item, i) => {
-        $lista.append(`
-          <div class="item-reserva" data-index="${i}">
-            <strong>${item.nombre} (${item.codigo})</strong>
-            <span>Precio unitario: Bs ${item.precio.toFixed(2)}</span>
-            <div>
-              <button class="menos">−</button>
-              <span class="num">${item.cantidad}</span>
-              <button class="mas">+</button>
-            </div>
-            <span>Bs ${(item.precio * item.cantidad).toFixed(2)}</span>
-            <button class="eliminar">🗑 Eliminar</button>
-          </div>`);
+      reserva.forEach(function (item, i) {
+        $lista.append(
+          '<div class="item-reserva" data-index="' + i + '">' +
+            '<strong>' + item.nombre + ' (' + item.codigo + ')</strong>' +
+            '<span>Precio unitario: Bs ' + item.precio.toFixed(2) + '</span>' +
+            '<div>' +
+              '<button class="menos">-</button>' +
+              '<span class="num">' + item.cantidad + '</span>' +
+              '<button class="mas">+</button>' +
+            '</div>' +
+            '<span>Bs ' + (item.precio * item.cantidad).toFixed(2) + '</span>' +
+            '<button class="eliminar">Eliminar</button>' +
+          '</div>'
+        );
       });
     }
     recalcular();
+    actualizarBotones();
   }
 
-  // ⭐ RF04: Cálculo de subtotal, descuento y total
+  /* ---------- T06 / HU06: Calculo de totales ---------- */
   function recalcular() {
     let subtotal = 0;
-    reserva.forEach(i => subtotal += i.precio * i.cantidad);
+    reserva.forEach(function (i) { subtotal += i.precio * i.cantidad; });
 
     const descuento = subtotal > 500 ? subtotal * 0.10 : 0;
     const total = subtotal - descuento;
-    const cantidadTotal = reserva.reduce((a, b) => a + b.cantidad, 0);
+    const cantidadTotal = reserva.reduce(function (a, b) { return a + b.cantidad; }, 0);
 
     $('#subtotal').text('Bs ' + subtotal.toFixed(2));
     $('#descuento').text('- Bs ' + descuento.toFixed(2));
@@ -160,14 +220,14 @@ $(document).ready(function () {
     localStorage.setItem('reserva', JSON.stringify(reserva));
   }
 
-  // RF03: Ajustar cantidades
+  /* ---------- T05 / HU05: Ajustar cantidades ---------- */
   $(document).on('click', '.mas', function () {
     const i = $(this).closest('.item-reserva').data('index');
     if (reserva[i].cantidad < reserva[i].cupos) {
       reserva[i].cantidad++;
       renderReserva();
     } else {
-      alert('No puedes superar los cupos disponibles.');
+      mostrarToast('No puedes superar los cupos disponibles', 'warn');
     }
   });
 
@@ -184,7 +244,7 @@ $(document).ready(function () {
     renderReserva();
   });
 
-  // Inicializar
+  /* ---------- Inicializar ---------- */
   renderReserva();
 
 });
