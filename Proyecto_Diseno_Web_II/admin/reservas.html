@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Quinta del Tunari | Reservas</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>La Quinta del Tunari - Admin</h1>
+    <nav class="admin-nav">
+      <a href="dashboard.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="reservas.html" class="activo">Reservas</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="promociones.html">Promociones</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="../index.html">Sitio cliente</a>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <h2>Gestion de reservas</h2>
+
+    <div class="filtros-admin">
+      <div class="form-item">
+        <label for="buscarReserva">Buscar por codigo o cliente</label>
+        <input type="text" id="buscarReserva" placeholder="Ej: R-1703..., Juan" />
+      </div>
+      <div class="form-item">
+        <label for="filtroEstadoReserva">Estado</label>
+        <select id="filtroEstadoReserva">
+          <option value="">Todos</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="confirmada">Confirmada</option>
+          <option value="cancelada">Cancelada</option>
+          <option value="completada">Completada</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn-secundario" id="btnLimpiarFiltrosReserva">Limpiar</button>
+      </div>
+    </div>
+
+    <p id="contadorReservas" style="margin-bottom: .8rem; font-size: .9rem; color: #666;"></p>
+
+    <div class="tabla-wrapper">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>Codigo</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Personas</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaReservas"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal detalle reserva -->
+  <div id="modalReserva" class="modal-admin" style="display:none;">
+    <div class="modal-admin-contenido">
+      <button class="btn-cerrar-modal-admin" id="btnCerrarModalReserva">X</button>
+      <h2>Detalle de la reserva</h2>
+      <div id="detalleReservaContenido"></div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

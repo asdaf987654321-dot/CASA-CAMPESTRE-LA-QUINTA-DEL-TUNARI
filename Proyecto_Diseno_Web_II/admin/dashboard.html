@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>La Quinta del Tunari | Dashboard</title>
+        <link rel="stylesheet" href="css/admin.css" />
+    </head>
+    <body>
+        <header class="admin-header">
+            <h1>La Quinta del Tunari - Admin</h1>
+            <nav class="admin-nav">
+                <a href="dashboard.html" class="activo">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="promociones.html">Promociones</a>
+                <a href="reportes.html">Reportes</a>
+                <a href="../index.html">Sitio Cliente</a>
+            </nav>
+        </header>
+
+        <main class="admin-main">
+            <h2>Resumen general</h2>
+            <section class="dashboard-indicadores">
+                <div class="indicador">
+                    <p>Servicios disponibles</p>
+                    <h3 id="indServicios">0</h3>
+                </div>
+                <div class="indicador">
+                    <p>Reservas pendientes</p>
+                    <h3 id="indPendientes">0</h3>
+                </div>
+                <div class="indicador">
+                    <p>Eventos activos</p>
+                    <h3 id="indEventos">0</h3>
+                </div>
+                <div class="indicador">
+                    <p>Importe reservado</p>
+                    <h3 id="indImporte">0</h3>
+                </div>
+            </section>
+
+            <section class="dashboard-lista">
+                <h2>Servicios mas reservados</h2>
+                <ul id="listaTopServicios">
+                    <li>Sin datos aun</li>
+                </ul>
+            </section>
+            <section style="margin-top: 1.5rem;">
+                <button type="button" class="btn-secundario" id="btnSeed">
+                    Cargar datos de ejemplo
+                </button>
+                <button type="button" class="btn-peligro" id="btnReset" style="margin-left: 1.5rem;">Borrar todos los datos</button>
+            </section>
+        </main>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="js/admin.js"></script>
+    </body>
+</html>

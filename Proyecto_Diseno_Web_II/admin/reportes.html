@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Quinta del Tunari | Reportes</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>La Quinta del Tunari - Admin</h1>
+    <nav class="admin-nav">
+      <a href="dashboard.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="reservas.html">Reservas</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="promociones.html">Promociones</a>
+      <a href="reportes.html" class="activo">Reportes</a>
+      <a href="../index.html">Sitio cliente</a>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <h2>Reportes</h2>
+
+    <div class="graficos-grid">
+      <div class="grafico-card">
+        <h3>Servicios mas reservados</h3>
+        <canvas id="graficoServicios"></canvas>
+      </div>
+      <div class="grafico-card">
+        <h3>Estados de las reservas</h3>
+        <canvas id="graficoEstados"></canvas>
+      </div>
+      <div class="grafico-card">
+        <h3>Ingresos por mes</h3>
+        <canvas id="graficoIngresos"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

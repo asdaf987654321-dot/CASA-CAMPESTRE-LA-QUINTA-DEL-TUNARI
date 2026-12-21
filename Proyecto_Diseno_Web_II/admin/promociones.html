@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Quinta del Tunari | Promociones</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>La Quinta del Tunari - Admin</h1>
+    <nav class="admin-nav">
+      <a href="dashboard.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="reservas.html">Reservas</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="promociones.html" class="activo">Promociones</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="../index.html">Sitio cliente</a>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <h2>Gestion de promociones</h2>
+
+    <div style="margin-bottom: 1rem;">
+      <button type="button" class="btn-primario" id="btnNuevaPromo">+ Nueva promocion</button>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Descuento</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaPromociones"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal promocion -->
+  <div id="modalPromo" class="modal-admin" style="display:none;">
+    <div class="modal-admin-contenido">
+      <button class="btn-cerrar-modal-admin" id="btnCerrarModalPromo">X</button>
+      <h2 id="modalPromoTitulo">Nueva promocion</h2>
+
+      <form id="formPromo">
+        <input type="hidden" id="promoEditando" />
+
+        <div class="form-grid">
+          <div class="form-item full">
+            <label for="promNombre">Nombre</label>
+            <input type="text" id="promNombre" />
+          </div>
+          <div class="form-item">
+            <label for="promDescuento">Descuento (%)</label>
+            <input type="number" id="promDescuento" min="0" max="100" step="1" />
+          </div>
+          <div class="form-item">
+            <label for="promEstado">Estado</label>
+            <select id="promEstado">
+              <option value="activa">Activa</option>
+              <option value="inactiva">Inactiva</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label for="promInicio">Fecha de inicio</label>
+            <input type="date" id="promInicio" />
+          </div>
+          <div class="form-item">
+            <label for="promFin">Fecha de fin</label>
+            <input type="date" id="promFin" />
+          </div>
+          <div class="form-item full">
+            <label for="promDescripcion">Descripcion</label>
+            <textarea id="promDescripcion"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primario">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Quinta del Tunari | Servicios</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>La Quinta del Tunari - Admin</h1>
+    <nav class="admin-nav">
+      <a href="dashboard.html">Inicio</a>
+      <a href="servicios.html" class="activo">Servicios</a>
+      <a href="reservas.html">Reservas</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="promociones.html">Promociones</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="../index.html">Sitio cliente</a>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <h2>Gestion de servicios</h2>
+
+    <div class="filtros-admin">
+      <div class="form-item">
+        <label for="buscarServicio">Buscar por nombre o codigo</label>
+        <input type="text" id="buscarServicio" placeholder="Ej: Piscina, S003..." />
+      </div>
+      <div class="form-item">
+        <label for="filtroCategoriaAdmin">Categoria</label>
+        <select id="filtroCategoriaAdmin">
+          <option value="">Todas</option>
+          <option value="Gastronomía">Gastronomia</option>
+          <option value="Recreación">Recreacion</option>
+          <option value="Eventos">Eventos</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label for="filtroEstadoAdmin">Estado</label>
+        <select id="filtroEstadoAdmin">
+          <option value="">Todos</option>
+          <option value="disponible">Disponible</option>
+          <option value="agotado">Agotado</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn-primario" id="btnNuevoServicio">+ Nuevo servicio</button>
+      </div>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>Codigo</th>
+            <th>Nombre</th>
+            <th>Categoria</th>
+            <th>Precio</th>
+            <th>Cupos</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaServicios"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal servicio -->
+  <div id="modalServicio" class="modal-admin" style="display:none;">
+    <div class="modal-admin-contenido">
+      <button class="btn-cerrar-modal-admin" id="btnCerrarModalServicio">X</button>
+      <h2 id="modalServicioTitulo">Nuevo servicio</h2>
+
+      <form id="formServicio">
+        <input type="hidden" id="servicioEditando" />
+
+        <div class="form-grid">
+          <div class="form-item">
+            <label for="srvCodigo">Codigo</label>
+            <input type="text" id="srvCodigo" placeholder="S011" />
+          </div>
+          <div class="form-item">
+            <label for="srvNombre">Nombre</label>
+            <input type="text" id="srvNombre" />
+          </div>
+          <div class="form-item">
+            <label for="srvCategoria">Categoria</label>
+            <select id="srvCategoria">
+              <option value="Gastronomía">Gastronomia</option>
+              <option value="Recreación">Recreacion</option>
+              <option value="Eventos">Eventos</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label for="srvPrecio">Precio (Bs)</label>
+            <input type="number" id="srvPrecio" min="0" step="0.01" />
+          </div>
+          <div class="form-item">
+            <label for="srvCupos">Cupos</label>
+            <input type="number" id="srvCupos" min="0" step="1" />
+          </div>
+          <div class="form-item">
+            <label for="srvEstado">Estado</label>
+            <select id="srvEstado">
+              <option value="disponible">Disponible</option>
+              <option value="agotado">Agotado</option>
+            </select>
+          </div>
+          <div class="form-item full">
+            <label for="srvImagen">Ruta de imagen</label>
+            <input type="text" id="srvImagen" placeholder="img/servicios/almuerzo.jpeg" />
+          </div>
+          <div class="form-item full">
+            <label for="srvDescripcion">Descripcion</label>
+            <textarea id="srvDescripcion"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primario">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
