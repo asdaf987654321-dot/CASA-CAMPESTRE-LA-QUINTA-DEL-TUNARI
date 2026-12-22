@@ -9,7 +9,7 @@ body {
 }
 
 .header {
-  background: #2e7d32;
+  background: #1b4332;
   color: #fff;
   padding: 1rem 2rem;
   box-shadow: 0 2px 6px rgba(0,0,0,.15);
@@ -293,3 +293,418 @@ body {
 .toast-ok      { background: #2e7d32; }
 .toast-warn    { background: #ef6c00; }
 .toast-error   { background: #d32f2f; }
+
+/* ESTILOS PARA LA PANTALLA DE INICIO*/
+/*HEADER / NAV (INICIO)*/
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+/* Logo con imagen */
+.header-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.header-logo strong {
+  font-size: 1rem;
+  color: #fff;
+}
+
+
+.nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nav-link {
+  color: #e8f5e9;
+  text-decoration: none;
+  font-size: .9rem;
+  padding: .3rem .6rem;
+  border-radius: 16px;
+  transition: background .2s, color .2s;
+}
+.nav-link:hover,
+.nav-link.active {
+  background: #e8f5e9;
+  color: #1b4332;
+}
+
+.header-actions {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+}
+/* Botón Mi Reserva (con Bootstrap Icons) */
+.btn-reserva-header {
+  background: #1b5e20;
+  color: #fff;
+  border: 1px solid #4caf50;
+  border-radius: 24px;
+  padding: .45rem .95rem;
+  font-size: .85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  text-decoration: none;
+  transition: background .2s, transform .1s;
+}
+
+.btn-reserva-header:hover {
+  background: #2e7d32;
+  color: #fff;
+}
+.btn-reserva-header:active { transform: scale(.97); }
+
+.btn-reserva-header .bi-cart3 { font-size: 1.05rem; }
+
+.btn-reserva-header .badge {
+  background: #fff;
+  color: #1b5e20;
+  font-weight: 700;
+  font-size: .75rem;
+  padding: .2rem .5rem;
+}
+
+/* Botón Administrador (con Bootstrap Icons) */
+.btn-admin {
+  background: #fff;
+  color: #1b4332;
+  border: 1px solid #fff;
+  border-radius: 24px;
+  padding: .45rem .95rem;
+  font-size: .85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.btn-admin:hover {
+  background: #e8f5e9;
+  color: #1b4332;
+}
+.btn-admin .bi-person-fill-gear { font-size: 1rem; }
+
+/*HERO*/
+.hero {
+  height: 420px;
+  background: url('https://picsum.photos/seed/tunari-hero/1600/600') center/cover no-repeat;
+  position: relative;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+}
+.hero h1 { font-size: 2.6rem; margin-bottom: .5rem; }
+.hero p { font-size: 1.1rem; margin-bottom: 1.2rem; }
+.btn-hero {
+  background: #8bc34a;
+  color: #1b4332;
+  text-decoration: none;
+  padding: .7rem 1.6rem;
+  border-radius: 24px;
+  font-weight: 700;
+}
+
+/*CATEGORÍAS*/
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 1100px;
+  margin: -2rem auto 2rem;
+  padding: 1rem;
+  background: #e8f5e9;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.1);
+  position: relative;
+  z-index: 2;
+}
+.categoria-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .25rem;
+  font-size: .85rem;
+  color: #1b4332;
+}
+.cat-icon { 
+  font-size: 2rem;
+  color: #2e7d32;
+  line-height: 1;
+}
+
+/*BIENVENIDA*/
+.bienvenida {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  align-items: center;
+}
+.bienvenida-texto h2 { font-size: 2rem; color: #1b4332; margin-bottom: 1rem; }
+.bienvenida-texto p { color: #555; }
+.bienvenida-img img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+
+/*DESTACADOS*/
+.destacados {
+  background: #e8f5e9;
+  padding: 3rem 2rem;
+}
+.titulo-seccion {
+  text-align: center;
+  color: #1b4332;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+.grid-destacados {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.card-destacada .card-body { text-align: left; }
+.btn-destacado {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #1b4332;
+  color: #fff;
+  border-radius: 24px;
+  margin-top: .8rem;
+  padding: .5rem;
+  font-weight: 600;
+  transition: background .2s;
+}
+.btn-destacado:hover { background: #2e7d32; }
+
+/*EVENTOS*/
+.eventos-promociones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 1200px;
+  margin: 3rem auto;
+}
+.eventos-img img { width: 100%; height: 100%; object-fit: cover; }
+.eventos-texto {
+  background: #fafafa;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+.eventos-texto h2 { color: #1b4332; font-size: 2rem; }
+.btn-evento, .btn-promo {
+  background: #8bc34a;
+  color: #1b4332;
+  text-decoration: none;
+  padding: .6rem 1.4rem;
+  border-radius: 24px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+/*FOOTER*/
+.footer {
+  background: #1b4332;
+  color: #e8f5e9;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr auto;
+  gap: 1.5rem;
+  padding: 2rem;
+  font-size: .85rem;
+}
+.footer-logo { font-size: 1.1rem; font-weight: 700; }
+.footer-col strong { display: block; margin-bottom: .4rem; }
+.footer-social { display: flex; gap: .8rem; font-size: 1.4rem; }
+
+/*  RESPONSIVO*/
+@media (max-width: 900px) {
+  .categorias { grid-template-columns: repeat(2, 1fr); }
+  .grid-destacados { grid-template-columns: 1fr 1fr; }
+  .bienvenida, .eventos-promociones { grid-template-columns: 1fr; }
+  .footer { grid-template-columns: 1fr 1fr; }
+  .nav { display: none; }
+}
+@media (max-width: 600px) {
+  .grid-destacados { grid-template-columns: 1fr; }
+  .footer { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.8rem; }
+}
+
+
+
+/* ================= CARRUSEL HERO ================= */
+.hero-carousel {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+.hero-carousel .slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity .8s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-carousel .slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hero-carousel .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+}
+
+.hero-carousel .hero-overlay h1 { font-size: 2.6rem; margin-bottom: .5rem; }
+.hero-carousel .hero-overlay p  { font-size: 1.1rem; margin-bottom: 1.2rem; }
+
+/* Botones prev / next */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: rgba(255,255,255,.85);
+  color: #1b4332;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transition: background .2s, transform .2s;
+}
+.carousel-btn:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.08);
+}
+.carousel-btn.prev { left: 1.5rem; }
+.carousel-btn.next { right: 1.5rem; }
+
+/* Ocultar los indicadores (los 3 puntitos) */
+.carousel-indicators {
+  display: none;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .hero-carousel { height: 320px; }
+  .hero-carousel .hero-overlay h1 { font-size: 1.8rem; }
+  .carousel-btn { width: 34px; height: 34px; font-size: 1rem; }
+  .carousel-btn.prev { left: .6rem; }
+  .carousel-btn.next { right: .6rem; }
+}
+
+
+/*Estios para el footer con iconos  y logo*/
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.footer-logo-img {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.footer-logo-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #e8f5e9;
+}
+
+.footer-col strong {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin-bottom: .4rem;
+  color: #fff;
+}
+
+.footer-col strong i {
+  font-size: 1rem;
+  color: #8bc34a;
+}
+
+.footer-col p {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .2rem 0;
+  color: #e8f5e9;
+}
+
+.footer-col p i {
+  font-size: .95rem;
+  color: #8bc34a;
+}
+
+/* Redes sociales con íconos Bootstrap */
+.footer-social {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+}
+
+.footer-social a {
+  color: #e8f5e9;
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: color .2s, transform .2s;
+}
+
+.footer-social a:hover {
+  color: #8bc34a;
+  transform: scale(1.15);
+}

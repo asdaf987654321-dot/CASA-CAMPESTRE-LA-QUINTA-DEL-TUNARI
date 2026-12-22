@@ -247,4 +247,68 @@ $(document).ready(function () {
   /* ---------- Inicializar ---------- */
   renderReserva();
 
+
+  // CARRUSEL 
+  const $heroCarousel = $('#heroCarousel');
+
+  if ($heroCarousel.length > 0) {
+    const $slides = $heroCarousel.find('.slide');
+    const totalSlides = $slides.length;
+    let actual = 0;
+    let intervalo;
+    for (let i = 0; i < totalSlides; i++) {
+      $('#carouselIndicators').append(
+        '<button class="indicator' + (i === 0 ? ' active' : '') + '" data-index="' + i + '"></button>'
+      );
+    }
+    const $indicadores = $('#carouselIndicators .indicator');
+
+    function mostrarSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      actual = index;
+
+      $slides.removeClass('active').eq(actual).addClass('active');
+      $indicadores.removeClass('active').eq(actual).addClass('active');
+    }
+
+    function siguiente() { mostrarSlide(actual + 1); }
+    function anterior()  { mostrarSlide(actual - 1); }
+
+    // Eventos de botones
+    $('#nextSlide').on('click', function () {
+      siguiente();
+      reiniciarAuto();
+    });
+
+    $('#prevSlide').on('click', function () {
+      anterior();
+      reiniciarAuto();
+    });
+
+    // Evento en indicadores
+    $indicadores.on('click', function () {
+      mostrarSlide($(this).data('index'));
+      reiniciarAuto();
+    });
+
+    // Auto-avance cada 5 segundos
+    function iniciarAuto() {
+      intervalo = setInterval(siguiente, 5000);
+    }
+
+    function reiniciarAuto() {
+      clearInterval(intervalo);
+      iniciarAuto();
+    }
+
+    iniciarAuto();
+  }
+
+  const reservaHeader = JSON.parse(localStorage.getItem('reserva')) || [];
+  const totalHeader = reservaHeader.reduce((a, b) => a + b.cantidad, 0);
+  $('#contadorReserva').text(totalHeader);
+
 });
+
+
