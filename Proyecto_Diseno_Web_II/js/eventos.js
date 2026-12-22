@@ -175,7 +175,7 @@ $(document).ready(function () {
       const fecha       = $c.attr('data-fecha') || '';
       const precio      = parseFloat($c.attr('data-precio')) || 0;
       const cupos       = $c.attr('data-cupos') || '0';
-      const imagen      = $c.attr('data-imagen') || $c.find('img').attr('src') || '';
+      const imagen = $c.find('img').attr('src') || $c.attr('data-imagen') || '';
       const descripcion = $c.attr('data-descripcion') || '';
 
       let fechaFmt = fecha;
