@@ -81,9 +81,10 @@
         data-fecha="2026-08-15"
         data-precio="50.00"
         data-cupos="120"
-        data-descripcion="Banda en vivo, parrillada y piscina nocturna.">
+        data-imagen="../img/eventos/evento-musica.jpg"
+        data-descripcion="Banda en vivo, parrillada y piscina nocturna. Una noche ideal para compartir en familia o con amigos bajo las estrellas.">
 
-        <img src="../img/eventos/evento-musica.jpg" alt="Noche de Música en Vivo" class="card-img" loading="lazy" />
+        <img src="../img/eventos/musicanoche.jpg" alt="Noche de Música en Vivo" class="card-img" loading="lazy" />
         <div class="card-body">
           <span class="badge-tipo badge-evento">Evento</span>
           <h3>Noche de Música en Vivo</h3>
@@ -91,7 +92,7 @@
           <p class="card-desc">Banda en vivo, parrillada y piscina nocturna.</p>
           <p class="card-precio-evento">Bs 50.00</p>
           <p class="card-cupos-evento">Cupos: <span class="num-cupos">120</span></p>
-          <button class="btn-evento-card btn-agregar-evento" type="button">＋ Agregar a mi reserva</button>
+          <span class="ver-detalle">Ver detalle →</span>
         </div>
       </article>
 
@@ -102,9 +103,10 @@
         data-fecha="2026-09-05"
         data-precio="0.00"
         data-cupos="200"
-        data-descripcion="Entrada libre. Productos artesanales y gastronomía típica.">
+        data-imagen="../img/eventos/evento-feria.jpg"
+        data-descripcion="Entrada libre. Productos artesanales, gastronomía típica y música folclórica durante todo el día.">
 
-        <img src="../img/eventos/evento-feria.jpg" alt="Feria de Productos Locales" class="card-img" loading="lazy" />
+        <img src="../img/eventos/feria.jpg" alt="Feria de Productos Locales" class="card-img" loading="lazy" />
         <div class="card-body">
           <span class="badge-tipo badge-evento">Evento</span>
           <h3>Feria de Productos Locales</h3>
@@ -112,7 +114,7 @@
           <p class="card-desc">Entrada libre. Productos artesanales y gastronomía típica.</p>
           <p class="card-precio-evento">Gratis</p>
           <p class="card-cupos-evento">Cupos: <span class="num-cupos">200</span></p>
-          <button class="btn-evento-card btn-agregar-evento" type="button">＋ Agregar a mi reserva</button>
+          <span class="ver-detalle">Ver detalle →</span>
         </div>
       </article>
 
@@ -123,9 +125,10 @@
         data-fecha="2026-07-20"
         data-precio="80.00"
         data-cupos="0"
-        data-descripcion="Aprende a preparar platos típicos con chefs locales.">
+        data-imagen="../img/eventos/evento-cocina.jpg"
+        data-descripcion="Aprende a preparar platos típicos con chefs locales usando ingredientes frescos de la zona.">
 
-        <img src="../img/eventos/evento-cocina.jpg" alt="Taller de Cocina Campestre" class="card-img" loading="lazy" />
+        <img src="../img/eventos/cocina.jpg" alt="Taller de Cocina Campestre" class="card-img" loading="lazy" />
         <div class="card-body">
           <span class="badge-tipo badge-evento">Evento</span>
           <h3>Taller de Cocina Campestre</h3>
@@ -134,12 +137,28 @@
           <p class="card-precio-evento">Bs 80.00</p>
           <p class="card-cupos-evento">Cupos: <span class="num-cupos">0</span></p>
           <span class="etiqueta-agotado">Agotado</span>
-          <button class="btn-evento-card btn-agregar-evento" type="button" disabled>Agotado</button>
+          <span class="ver-detalle">Ver detalle →</span>
         </div>
       </article>
 
     </section>
   </main>
+
+  <!-- MODAL DETALLE EVENTO -->
+  <div id="modalEventoDetalle" class="modal-evento" role="dialog" aria-modal="true">
+    <div class="modal-evento-caja">
+      <button type="button" class="btn-cerrar-modal" id="btnCerrarModalEvento" aria-label="Cerrar">✕</button>
+      <img id="modalEventoImg" src="" alt="" />
+      <div class="modal-evento-body">
+        <span id="modalEventoBadge" class="badge-tipo badge-evento">Evento</span>
+        <h3 id="modalEventoNombre"></h3>
+        <p class="meta" id="modalEventoMeta"></p>
+        <p class="desc" id="modalEventoDesc"></p>
+        <p class="precio" id="modalEventoPrecio"></p>
+        <p class="cupos" id="modalEventoCupos"></p>
+      </div>
+    </div>
+  </div>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="../js/javascript.js"></script>
