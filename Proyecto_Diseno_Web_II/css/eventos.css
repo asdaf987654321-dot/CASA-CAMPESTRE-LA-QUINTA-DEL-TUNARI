@@ -1,0 +1,201 @@
+/* =========================================================
+   EVENTOS Y PROMOCIONES - eventos.css
+   ========================================================= */
+
+.page-hero {
+  background: linear-gradient(135deg, #1b4332 0%, #2e7d32 100%);
+  color: #fff;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.page-hero h1 { font-size: 2rem; margin-bottom: .3rem; }
+.page-hero p  { color: #c8e6c9; font-size: 1rem; }
+
+.page-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.8rem 2rem;
+}
+
+/* Filtros */
+.eventos-filtros {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.eventos-filtros h2 {
+  color: #2e7d32;
+  font-size: 1.15rem;
+  margin-bottom: .9rem;
+}
+.eventos-filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .9rem;
+  align-items: end;
+}
+
+/* Grid de tarjetas */
+.grid-eventos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.4rem;
+}
+
+.card-evento {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+}
+.card-evento:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+.card-evento.oculto { display: none; }
+
+.card-evento .card-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  background: #e0e0e0;
+}
+
+.card-evento .card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-evento h3 {
+  color: #2e7d32;
+  font-size: 1.1rem;
+  margin-bottom: .3rem;
+}
+
+.badge-tipo {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .2rem .6rem;
+  border-radius: 12px;
+  margin-bottom: .4rem;
+  width: fit-content;
+}
+.badge-evento { background: #e8f5e9; color: #1b4332; }
+.badge-promo  { background: #fff3e0; color: #ef6c00; }
+
+.card-fecha {
+  font-size: .82rem;
+  color: #777;
+  margin-bottom: .3rem;
+}
+.card-fecha i { color: #2e7d32; }
+
+.card-desc {
+  font-size: .88rem;
+  color: #555;
+  margin-bottom: .6rem;
+  flex: 1;
+}
+
+.card-precio-evento {
+  font-weight: 700;
+  color: #d32f2f;
+  font-size: 1.05rem;
+  margin-bottom: .2rem;
+}
+.card-precio-tachado {
+  text-decoration: line-through;
+  color: #999;
+  font-weight: 400;
+  font-size: .85rem;
+  margin-left: .4rem;
+}
+.card-descuento {
+  display: inline-block;
+  background: #d32f2f;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .15rem .5rem;
+  border-radius: 10px;
+  margin-bottom: .4rem;
+}
+
+.card-cupos-evento {
+  font-size: .82rem;
+  color: #555;
+  margin-bottom: .5rem;
+}
+
+.btn-evento-card {
+  width: 100%;
+  padding: .55rem;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+  margin-top: auto;
+}
+.btn-evento-card:hover { background: #1b5e20; }
+.btn-evento-card:disabled { background: #999; cursor: not-allowed; }
+
+.card-evento.agotado { opacity: .65; }
+.etiqueta-agotado {
+  display: inline-block;
+  background: #d32f2f;
+  color: #fff;
+  font-size: .75rem;
+  padding: .2rem .6rem;
+  border-radius: 12px;
+  margin-bottom: .4rem;
+  width: fit-content;
+}
+.etiqueta-finalizado {
+  display: inline-block;
+  background: #616161;
+  color: #fff;
+  font-size: .75rem;
+  padding: .2rem .6rem;
+  border-radius: 12px;
+  margin-bottom: .4rem;
+  width: fit-content;
+}
+
+.contador-eventos {
+  margin-top: .8rem;
+  font-size: .85rem;
+  color: #777;
+  font-style: italic;
+}
+
+.sin-resultados {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  margin-top: 1rem;
+}
+.sin-resultados p { margin-bottom: 1rem; color: #555; }
+.oculto { display: none; }
+
+@media (max-width: 700px) {
+  .page-hero h1 { font-size: 1.5rem; }
+  .page-main { padding: 1rem; }
+  .grid-eventos { grid-template-columns: 1fr; }
+  .eventos-filtros-grid { grid-template-columns: 1fr; }
+}
