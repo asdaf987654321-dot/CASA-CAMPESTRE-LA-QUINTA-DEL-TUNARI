@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Quinta del Tunari | Catálogo de Servicios</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-logo">
+      <img src="img/inicio/logo.png" alt="Logo La Quinta del Tunari" class="header-logo-img" />
+      <strong>La Quinta del Tunari</strong>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <a href="catalogo.html" class="nav-link active">Catálogo</a>
+      <a href="evento.html" class="nav-link">Eventos</a>
+      <a href="promociones.html" class="nav-link">Promociones</a>
+      <a href="cliente/mis-reservas.html" class="nav-link">Reservas</a>
+      <a href="cliente/contacto.html" class="nav-link">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btnMiReserva" class="btn btn-reserva-header">
+        <i class="bi bi-cart3"></i> Mi Reserva
+        <span id="contadorReserva" class="badge rounded-pill">0</span>
+      </button>
+      <a href="admin/dashboard.html" class="btn btn-admin">
+        <i class="bi bi-person-fill-gear"></i> Administrador
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="intro">
+      <h2>Nuestros Servicios</h2>
+      <p>Descubre los servicios gastronómicos, recreativos y de eventos que ofrece nuestra casa campestre.</p>
+    </section>
+
+    <section class="filtros">
+      <h2>Buscar y filtrar servicios</h2>
+      <div class="filtros-grid">
+        <div class="filtro-item">
+          <label for="filtroTexto">Buscar por nombre o código</label>
+          <input type="text" id="filtroTexto" placeholder="Ej: Piscina, S003..." autocomplete="off" />
+        </div>
+
+        <div class="filtro-item">
+          <label for="filtroCategoria">Categoría</label>
+          <select id="filtroCategoria">
+            <option value="">Todas</option>
+            <option value="Gastronomía">Gastronomía</option>
+            <option value="Recreación">Recreación</option>
+            <option value="Eventos">Eventos</option>
+          </select>
+        </div>
+
+        <div class="filtro-item">
+          <label for="filtroEstado">Estado</label>
+          <select id="filtroEstado">
+            <option value="">Todos</option>
+            <option value="disponible">Disponible</option>
+            <option value="agotado">Agotado</option>
+          </select>
+        </div>
+
+        <div class="filtro-item">
+          <label for="filtroPrecio">Rango de precios</label>
+          <select id="filtroPrecio">
+            <option value="">Cualquier precio</option>
+            <option value="0-50">Bs 0 - 50</option>
+            <option value="50-100">Bs 50 - 100</option>
+            <option value="100-200">Bs 100 - 200</option>
+            <option value="200-9999">Más de Bs 200</option>
+          </select>
+        </div>
+
+        <div class="filtro-item filtro-acciones">
+          <button type="button" id="btnLimpiarFiltros" class="btn-limpiar">
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+
+      <p id="contadorResultados" class="contador"></p>
+    </section>
+
+    <div id="sinResultados" class="sin-resultados oculto">
+      <p>No se encontraron servicios con los filtros aplicados.</p>
+      <button type="button" id="btnRestablecer" class="btn-limpiar">
+        Ver todos los servicios
+      </button>
+    </div>
+
+    <!-- Ctalogo -->
+    <section id="gridServicios" class="grid-servicios">
+
+      <article class="card"
+        data-codigo="S001"
+        data-nombre="Almuerzo Familiar"
+        data-categoria="Gastronomía"
+        data-estado="disponible"
+        data-precio="45.00"
+        data-cupos="50"
+        data-descripcion="Almuerzo completo para 4 personas con entrada, segundo y postre."
+        data-img="img/servicios/almuerzo.jpeg">
+
+        <img src="img/servicios/almuerzo.jpeg"
+             alt="Almuerzo Familiar"
+             class="card-img"
+             loading="lazy" />
+
+        <div class="card-body">
+          <h3>Almuerzo Familiar</h3>
+          <p class="card-meta">S001 · Gastronomía</p>
+          <p class="card-precio">Bs 45.00</p>
+          <p class="card-cupos">Cupos: <span class="num-cupos">50</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
+        </div>
+      </article>
+
+      <article class="card"
+        data-codigo="S002"
+        data-nombre="Parrillada Completa"
+        data-categoria="Gastronomía"
+        data-estado="disponible"
+        data-precio="180.00"
+        data-cupos="10"
+        data-descripcion="Parrillada para 4 personas, carbón incluido."
+        data-img="img/servicios/parrilla.jpeg">
+
+        <img src="img/servicios/parrilla.jpeg"
+             alt="Parrillada Completa"
+             class="card-img"
+             loading="lazy" />
+
+        <div class="card-body">
+          <h3>Parrillada Completa</h3>
+          <p class="card-meta">S002 · Gastronomía</p>
+          <p class="card-precio">Bs 180.00</p>
+          <p class="card-cupos">Cupos: <span class="num-cupos">10</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
+        </div>
+      </article>
+
+      <article class="card"
+        data-codigo="S003"
+        data-nombre="Acceso Piscina"
+        data-categoria="Recreación"
+        data-estado="disponible"
+        data-precio="25.00"
+        data-cupos="80"
+        data-descripcion="Acceso a piscina durante todo el día."
+        data-img="img/servicios/piscina.jpeg">
+
+        <img src="img/servicios/piscina.jpeg"
+             alt="Acceso Piscina"
+             class="card-img"
+             loading="lazy" />
+
+        <div class="card-body">
+          <h3>Acceso Piscina</h3>
+          <p class="card-meta">S003 · Recreación</p>
+          <p class="card-precio">Bs 25.00</p>
+          <p class="card-cupos">Cupos: <span class="num-cupos">80</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
+        </div>
+      </article>
+
+      <article class="card"
+        data-codigo="S004"
+        data-nombre="Paquete Cumpleaños"
+        data-categoria="Eventos"
+        data-estado="disponible"
+        data-precio="850.00"
+        data-cupos="3"
+        data-descripcion="Salón decorado, torta, refrigerio y animación por 3 horas."
+        data-img="img/servicios/cumpleaños.jpeg">
+
+        <img src="img/servicios/cumpleaños.jpeg"
+             alt="Paquete Cumpleaños"
+             class="card-img"
+             loading="lazy" />
+
+        <div class="card-body">
+          <h3>Paquete Cumpleaños</h3>
+          <p class="card-meta">S004 · Eventos</p>
+          <p class="card-precio">Bs 850.00</p>
+          <p class="card-cupos">Cupos: <span class="num-cupos">3</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
+        </div>
+      </article>
+
+      <article class="card"
+        data-codigo="S005"
+        data-nombre="Cancha de Fútbol"
+        data-categoria="Recreación"
+        data-estado="disponible"
+        data-precio="60.00"
+        data-cupos="8"
+        data-descripcion="Alquiler de cancha de grass sintético por 1 hora."
+        data-img="img/servicios/futbol.jpeg">
+
+        <img src="img/servicios/futbol.jpeg"
+             alt="Cancha de Fútbol"
+             class="card-img"
+             loading="lazy" />
+
+        <div class="card-body">
+          <h3>Cancha de Fútbol</h3>
+          <p class="card-meta">S005 · Recreación</p>
+          <p class="card-precio">Bs 60.00</p>
+          <p class="card-cupos">Cupos: <span class="num-cupos">8</span></p>
+          <button class="btn-agregar" type="button">＋ Agregar</button>
+        </div>
+      </article>
+
+      <article class="card agotado"
+        data-codigo="S010"
+        data-nombre="Paseo a Caballo"
+        data-categoria="Recreación"
+        data-estado="agotado"
+        data-precio="40.00"
+        data-cupos="0"
+        data-descripcion="Paseo guiado de 30 minutos por los alrededores."
+        data-img="img/servicios/paseocaballo.jpeg">
+
+        <img src="img/servicios/paseocaballo.jpeg"
+             alt="Paseo a Caballo"
+             class="card-img"
+             loading="lazy" />
+
+        <div class="card-body">
+          <h3>Paseo a Caballo</h3>
+          <p class="card-meta">S010 · Recreación</p>
+          <p class="card-precio">Bs 40.00</p>
+          <p class="card-cupos">Cupos: <span class="num-cupos">0</span></p>
+          <span class="etiqueta-agotado">Agotado</span>
+          <button class="btn-agregar" type="button" disabled>Agotado</button>
+        </div>
+      </article>
+
+    </section>
+
+    <!--panel de reserva y totales-->
+    <aside id="panelReserva" class="panel-reserva">
+      <h2>Mi Reserva (<span id="contadorPanel">0</span>)</h2>
+
+      <div id="listaReserva"></div>
+
+      <div class="totales">
+        <p>Subtotal: <span id="subtotal">Bs 0.00</span></p>
+        <p>Descuento 10% (mayor a Bs 500): <span id="descuento">- Bs 0.00</span></p>
+        <p><strong>TOTAL: <span id="total">Bs 0.00</span></strong></p>
+      </div>
+    </aside>
+
+  </main>
+
+    
+  <div id="modalDetalle" class="modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+    <div class="modal-contenido">
+
+      <button id="btnCerrarModal" class="btn-cerrar" type="button" aria-label="Cerrar">✕</button>
+
+      <img id="modalImg" class="modal-img" src="" alt="" />
+
+      <h2 id="modalNombre"></h2>
+
+      <div class="modal-info">
+        <p><strong>Código:</strong>    <span id="modalCodigo"></span></p>
+        <p><strong>Categoría:</strong> <span id="modalCategoria"></span></p>
+        <p><strong>Precio:</strong>    <span id="modalPrecio"></span></p>
+        <p><strong>Cupos:</strong>     <span id="modalCupos"></span></p>
+        <p><strong>Estado:</strong>    <span id="modalEstado"></span></p>
+      </div>
+
+      <p class="modal-descripcion">
+        <strong>Descripción:</strong>
+        <span id="modalDescripcion"></span>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/javascript.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
