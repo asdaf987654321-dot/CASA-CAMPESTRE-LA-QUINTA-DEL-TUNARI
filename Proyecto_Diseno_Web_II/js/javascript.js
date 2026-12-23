@@ -1,8 +1,31 @@
 $(document).ready(function () {
 
-  /* =======================================================
-     FILTROS (T02 / HU02)
-     ======================================================= */
+
+    /* parte parq muestre usuario activo*/
+  const usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo')) || null;
+
+  if (usuarioActivo) {
+    $('#usuarioInfo').html('<i class="bi bi-person-circle"></i> ' + usuarioActivo.nombre);
+  } else {
+    $('#usuarioInfo').html('<i class="bi bi-person-circle"></i> Invitado');
+  }
+
+  if (usuarioActivo && usuarioActivo.rol === 'admin') {
+    $('#btnAdminHeader').show();
+    $('#btnMiReservaHeader').hide();
+  } else {
+    $('#btnAdminHeader').hide();
+    $('#btnMiReservaHeader').show();
+  }
+
+  /* cierre de sesion*/
+  $('#btnCerrarSesion').on('click', function () {
+    if (confirm('¿Cerrar sesión?')) {
+      localStorage.removeItem('usuarioActivo');
+      window.location.href = 'login/login.html';
+    }
+  });
+
   const $tarjetas      = $("#gridServicios .card");
   const $filtroTexto   = $("#filtroTexto");
   const $filtroCat     = $("#filtroCategoria");
@@ -78,9 +101,6 @@ $(document).ready(function () {
   $("#btnRestablecer").on("click", limpiarFiltros);
   aplicarFiltros();
 
-  /* =======================================================
-     RESERVA (T04 + T05 + T06)
-     ======================================================= */
   let reserva = JSON.parse(localStorage.getItem('reserva')) || [];
 
   function mostrarToast(mensaje, tipo) {
