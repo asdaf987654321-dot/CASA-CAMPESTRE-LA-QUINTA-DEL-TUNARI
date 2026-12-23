@@ -1,7 +1,3 @@
-/* =========================================================
-   EVENTOS Y PROMOCIONES - eventos.js
-   ========================================================= */
-
 $(document).ready(function () {
 
   const esEventos = $('#gridEventos').length > 0;
@@ -18,7 +14,6 @@ $(document).ready(function () {
   const $btnRestable  = esEventos ? $('#btnRestablecerEvento'): $('#btnRestablecerPromo');
   const totalItems    = $tarjetas.length;
 
-  /* ---------- Filtros ---------- */
   function aplicarFiltros() {
     const texto  = ($filtroTexto.val() || '').trim().toLowerCase();
     const estado = $filtroEstado.val() || '';
@@ -61,7 +56,7 @@ $(document).ready(function () {
   $btnRestable.on('click', limpiarFiltros);
   aplicarFiltros();
 
-  /* ---------- Reserva (comparte localStorage con javascript.js) ---------- */
+  // RESERVA (SOLO PROMOCIONES)
   let reserva = JSON.parse(localStorage.getItem('reserva')) || [];
 
   function mostrarToast(mensaje, tipo) {
@@ -84,6 +79,7 @@ $(document).ready(function () {
   }
 
   function actualizarBotones() {
+    if (!esPromos) return; // solo promociones
     $tarjetas.each(function () {
       const $c     = $(this);
       const codigo = $c.attr('data-codigo');
@@ -107,6 +103,8 @@ $(document).ready(function () {
 
   $(document).on('click', '.btn-agregar-evento', function (e) {
     e.stopPropagation();
+    if (!esPromos) return; // eventos no agregan a reserva
+
     const $btn   = $(this);
     const $c     = $btn.closest('.card-evento');
     const codigo = $c.attr('data-codigo');
@@ -148,6 +146,52 @@ $(document).ready(function () {
     guardarYActualizarContador();
   });
 
-  actualizarBotones();
-  guardarYActualizarContador();
+  if (esPromos) {
+    actualizarBotones();
+    guardarYActualizarContador();
+  }
+
+  if (esEventos) {
+    $grid.on('click', '.card-evento', function () {
+      const $c = $(this);
+
+      const codigo      = $c.attr('data-codigo') || '';
+      const nombre      = $c.attr('data-nombre') || '';
+      const estado      = $c.attr('data-estado') || '';
+      const fecha       = $c.attr('data-fecha') || '';
+      const precio      = parseFloat($c.attr('data-precio')) || 0;
+      const cupos       = $c.attr('data-cupos') || '0';
+      const imagen = $c.find('img').attr('src') || $c.attr('data-imagen') || '';
+      const descripcion = $c.attr('data-descripcion') || '';
+
+      let fechaFmt = fecha;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+        const p = fecha.split('-');
+        fechaFmt = p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      const precioTexto = precio === 0 ? 'Gratis' : 'Bs ' + precio.toFixed(2);
+
+      $('#modalEventoImg').attr('src', imagen).attr('alt', nombre);
+      $('#modalEventoNombre').text(nombre);
+      $('#modalEventoMeta').text('Código: ' + codigo + ' · Fecha: ' + fechaFmt + ' · Estado: ' + estado);
+      $('#modalEventoDesc').text(descripcion);
+      $('#modalEventoPrecio').text(precioTexto);
+      $('#modalEventoCupos').text('Cupos disponibles: ' + cupos);
+      $('#modalEventoDetalle').addClass('visible');
+    });
+
+    $('#btnCerrarModalEvento').on('click', function () {
+      $('#modalEventoDetalle').removeClass('visible');
+    });
+
+    $('#modalEventoDetalle').on('click', function (e) {
+      if (e.target === this) $(this).removeClass('visible');
+    });
+
+    $(document).on('keydown', function (e) {
+      if (e.key === 'Escape') $('#modalEventoDetalle').removeClass('visible');
+    });
+  }
+
 });
