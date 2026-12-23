@@ -10,6 +10,15 @@ $(function () {
     return; 
   }
 
+  /*cerrar sesion del admin*/ 
+  $('#btnCerrarSesionAdmin').on('click', function (e) {
+    e.preventDefault();
+    if (confirm('¿Cerrar sesión?')) {
+      localStorage.removeItem('usuarioActivo');
+      window.location.href = '../login/login.html';
+    }
+  });
+
   function leer(clave) {
     return JSON.parse(localStorage.getItem(clave) || "[]");
   }

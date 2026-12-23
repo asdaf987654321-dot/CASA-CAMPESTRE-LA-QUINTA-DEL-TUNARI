@@ -850,3 +850,32 @@ html {
   border-radius: 999px !important;
   margin-left: 2px !important;
 }
+
+
+/* Botón cerrar sesion */
+.btn-logout {
+  background: transparent;
+  color: #e8f5e9;
+  border: 1px solid #e8f5e9;
+  border-radius: 20px;
+  padding: .45rem .9rem;
+  font-size: .85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn-logout:hover {
+  background: #e8f5e9;
+  color: #1b4332;
+}
+
+.usuario-info {
+  color: #e8f5e9;
+  font-size: .85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}

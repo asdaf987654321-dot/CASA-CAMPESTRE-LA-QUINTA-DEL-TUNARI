@@ -26,13 +26,20 @@
     </nav>
 
     <div class="header-actions">
-      <a href="cliente/reservas.html" class="btn-reserva-header">
+      <span id="usuarioInfo" class="usuario-info"></span>
+
+      <a href="catalogo.html" class="btn btn-reserva-header" id="btnMiReservaHeader">
         <i class="bi bi-cart3"></i> Mi Reserva
         <span id="contadorReserva" class="badge rounded-pill">0</span>
       </a>
-      <a href="admin/dashboard.html" class="btn btn-admin">
+
+      <a href="admin/dashboard.html" class="btn btn-admin" id="btnAdminHeader">
         <i class="bi bi-person-fill-gear"></i> Administrador
       </a>
+
+      <button id="btnCerrarSesion" class="btn btn-logout">
+        <i class="bi bi-box-arrow-right"></i> Salir
+      </button>
     </div>
   </header>
 
