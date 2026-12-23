@@ -1,13 +1,15 @@
-/* =========================================================
-   LA QUINTA DEL TUNARI - admin.js
-   Modulo administrativo completo (sin login)
-   ========================================================= */
 
 $(function () {
 
-  /* =======================================================
-     UTILIDADES
-     ======================================================= */
+    /*parte q redirige al login si no es admin*/
+  const usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo')) || null;
+
+  if (!usuarioActivo || usuarioActivo.rol !== 'admin') {
+    alert('Acceso restringido. Debes iniciar sesión como administrador.');
+    window.location.href = '../login/login.html';
+    return; 
+  }
+
   function leer(clave) {
     return JSON.parse(localStorage.getItem(clave) || "[]");
   }
@@ -53,11 +55,7 @@ $(function () {
     return '<span class="badge ' + clase + '">' + escapar(estado) + "</span>";
   }
 
-  /* =======================================================
-     SEED - datos de ejemplo (util para probar)
-     ======================================================= */
   function cargarDatosEjemplo() {
-    // Servicios (los 6 del catalogo actual)
     const servicios = [
       { codigo: "S001", nombre: "Almuerzo Familiar", categoria: "Gastronomía",
         estado: "disponible", precio: 45.00, cupos: 50,
@@ -111,7 +109,7 @@ $(function () {
         estado: "activa" }
     ];
 
-    // Reservas de ejemplo (para probar dashboard y reportes)
+    // Reservas de ejemplo
     const reservas = [
       {
         codigo: "R-1001", cliente: "Juan Perez", telefono: "70012345",
@@ -153,9 +151,7 @@ $(function () {
     guardar("reservas", reservas);
   }
 
-  /* =======================================================
-     DASHBOARD
-     ======================================================= */
+  /*dashboard*/
   if ($("#indServicios").length) {
 
     function pintarDashboard() {
@@ -228,9 +224,7 @@ $(function () {
     });
   }
 
-  /* =======================================================
-     SERVICIOS - CRUD
-     ======================================================= */
+  /*parte de los servicios*/
   if ($("#tablaServicios").length) {
 
     function pintarServicios() {
