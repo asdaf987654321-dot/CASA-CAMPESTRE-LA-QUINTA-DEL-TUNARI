@@ -22,7 +22,8 @@ $(document).ready(function () {
   $('#btnCerrarSesion').on('click', function () {
     if (confirm('¿Cerrar sesión?')) {
       localStorage.removeItem('usuarioActivo');
-      window.location.href = 'login/login.html';
+      const enCliente = window.location.pathname.indexOf('/cliente/') !== -1;
+      window.location.href = enCliente ? '../login/login.html' : 'login/login.html';
     }
   });
 

@@ -2,7 +2,7 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, sans-serif;
-  background: #f4f7f4;
+  background: #f5f3ec;
   color: #2c3e2c;
   line-height: 1.5;
 }
@@ -11,7 +11,7 @@ body {
 
 /* ================= HEADER ADMIN ================= */
 .admin-header {
-  background: #2e7d32;
+  background: #1b4332;
   color: #fff;
   padding: 1rem 2rem;
   display: flex;
@@ -37,7 +37,7 @@ body {
   transition: background .2s;
 }
 .admin-nav a:hover { background: #1b5e20; }
-.admin-nav a.activo { background: #1b5e20; font-weight: 600; }
+.admin-nav a.activo { background: #f5f3ec; font-weight: 600; color: #1b4332 }
 
 /* ================= MAIN ================= */
 .admin-main {
