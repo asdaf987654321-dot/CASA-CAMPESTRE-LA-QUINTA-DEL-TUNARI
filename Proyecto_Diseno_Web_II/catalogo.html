@@ -19,17 +19,17 @@
     <nav class="nav">
       <a href="index.html" class="nav-link">Inicio</a>
       <a href="catalogo.html" class="nav-link active">Catálogo</a>
-      <a href="evento.html" class="nav-link">Eventos</a>
-      <a href="promociones.html" class="nav-link">Promociones</a>
-      <a href="cliente/mis-reservas.html" class="nav-link">Reservas</a>
-      <a href="cliente/contacto.html" class="nav-link">Contacto</a>
+      <a href="cliente/evento.html" class="nav-link">Eventos</a>
+      <a href="cliente/promociones.html" class="nav-link">Promociones</a>
+      <a href="cliente/reservas.html" class="nav-link">Reservas</a>
+      <a href="index.html#contactanos" class="nav-link">Contacto</a>
     </nav>
 
     <div class="header-actions">
-      <button id="btnMiReserva" class="btn btn-reserva-header">
+      <a href="cliente/reservas.html" class="btn-reserva-header">
         <i class="bi bi-cart3"></i> Mi Reserva
         <span id="contadorReserva" class="badge rounded-pill">0</span>
-      </button>
+      </a>
       <a href="admin/dashboard.html" class="btn btn-admin">
         <i class="bi bi-person-fill-gear"></i> Administrador
       </a>
@@ -245,22 +245,7 @@
           <button class="btn-agregar" type="button" disabled>Agotado</button>
         </div>
       </article>
-
     </section>
-
-    <!--panel de reserva y totales-->
-    <aside id="panelReserva" class="panel-reserva">
-      <h2>Mi Reserva (<span id="contadorPanel">0</span>)</h2>
-
-      <div id="listaReserva"></div>
-
-      <div class="totales">
-        <p>Subtotal: <span id="subtotal">Bs 0.00</span></p>
-        <p>Descuento 10% (mayor a Bs 500): <span id="descuento">- Bs 0.00</span></p>
-        <p><strong>TOTAL: <span id="total">Bs 0.00</span></strong></p>
-      </div>
-    </aside>
-
   </main>
 
     
@@ -288,6 +273,7 @@
 
     </div>
   </div>
+  <!-- FOOTER-->
   <footer id="contacto" class="footer">
     <div class="footer-col footer-brand">
       <img src="img/inicio/logo.png" alt="Logo La Quinta del Tunari" class="footer-logo-img" />
@@ -299,25 +285,29 @@
       <p>Zona Tunari, Cochabamba</p>
     </div>
 
-    <div class="footer-col">
-      <strong>CONTÁCTANOS</strong>
-      <p><i class="bi bi-instagram"></i> Instagram</p>
-      <p><i class="bi bi-whatsapp"></i> WhatsApp</p>
-      <p><i class="bi bi-facebook"></i> Facebook</p>
-      <p><i class="bi bi-envelope-fill"></i> contacto@laquintadeltunari.com</p>
-    </div>
+    <div class="footer-col" id="contactanos">
+  <strong>CONTÁCTANOS</strong>
+  <div class="contacto-logos">
+    <a href="https://instagram.com/natt_nog" target="_blank" title="Instagram" class="contacto-logo">
+      <i class="bi bi-instagram"></i>
+    </a>
+    <a href="https://wa.me/59165361133" target="_blank" title="WhatsApp" class="contacto-logo">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+    <a href="https://facebook.com/https://www.facebook.com/share/19KZ8UGFtv/" target="_blank" title="Facebook" class="contacto-logo">
+      <i class="bi bi-facebook"></i>
+    </a>
+    <a href="mailto:correo@laquintadeltunari.com" title="Correo" class="contacto-logo">
+      <i class="bi bi-envelope-fill"></i>
+    </a>
+  </div>
+</div>
 
     <div class="footer-col">
       <strong><i class="bi bi-clock-fill"></i> HORARIOS DE ATENCIÓN</strong>
       <p>Lun - Sáb 09:00 - 18:00</p>
     </div>
-
-    <div class="footer-col footer-social">
-      <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-      <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-      <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-    </div>
-  </footer>
+</footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/javascript.js"></script>

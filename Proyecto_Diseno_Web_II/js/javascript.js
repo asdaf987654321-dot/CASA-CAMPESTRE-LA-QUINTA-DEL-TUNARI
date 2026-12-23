@@ -1,11 +1,3 @@
-/* =========================================================
-   LA QUINTA DEL TUNARI - javascript.js
-   RF01: Busqueda y filtros dinamicos (HU02)
-   RF02: Agregar servicios a la reserva (HU04)
-   RF03: Ajustar cantidades (HU05)
-   RF04: Calculo de subtotal, descuento y total (HU06)
-   ========================================================= */
-
 $(document).ready(function () {
 
   /* =======================================================
@@ -91,7 +83,6 @@ $(document).ready(function () {
      ======================================================= */
   let reserva = JSON.parse(localStorage.getItem('reserva')) || [];
 
-  /* ---------- TOAST: notificacion flotante ---------- */
   function mostrarToast(mensaje, tipo) {
     tipo = tipo || "ok";
     const $toast = $('<div class="toast"></div>')
@@ -105,7 +96,6 @@ $(document).ready(function () {
     }, 2200);
   }
 
-  /* ---------- Actualizar estado de botones ---------- */
   function actualizarBotones() {
     $('#gridServicios .card').each(function () {
       const $card  = $(this);
@@ -128,7 +118,6 @@ $(document).ready(function () {
     });
   }
 
-  /* ---------- T04 / HU04: Agregar servicio ---------- */
   $(document).on('click', '.btn-agregar', function (e) {
     e.stopPropagation();
     const $btn   = $(this);
@@ -137,13 +126,11 @@ $(document).ready(function () {
     const cupos  = parseInt($c.attr('data-cupos'), 10) || 0;
     const estado = $c.attr('data-estado');
 
-    // 1) Validar agotado
     if (estado === 'agotado' || cupos <= 0) {
       mostrarToast('Este servicio esta agotado', 'error');
       return;
     }
 
-    // 2) Agregar o incrementar
     const existente = reserva.find(function (i) { return i.codigo === codigo; });
 
     if (existente) {
@@ -164,7 +151,6 @@ $(document).ready(function () {
       mostrarToast($c.attr('data-nombre') + ' agregado', 'ok');
     }
 
-    // 3) Feedback en el boton
     const textoOriginal = $btn.text();
     $btn.text('Agregado').prop('disabled', true);
     setTimeout(function () {
@@ -177,6 +163,14 @@ $(document).ready(function () {
 
   /* ---------- Render de la reserva ---------- */
   function renderReserva() {
+    // Si no hay panel de reserva en esta página (ej. catalogo.html), solo actualizamos contador y guardamos
+    if ($('#listaReserva').length === 0) {
+      const totalHeader = reserva.reduce(function (a, b) { return a + b.cantidad; }, 0);
+      $('#contadorReserva').text(totalHeader);
+      localStorage.setItem('reserva', JSON.stringify(reserva));
+      return;
+    }
+
     const $lista = $('#listaReserva').empty();
 
     if (reserva.length === 0) {
@@ -202,7 +196,6 @@ $(document).ready(function () {
     actualizarBotones();
   }
 
-  /* ---------- T06 / HU06: Calculo de totales ---------- */
   function recalcular() {
     let subtotal = 0;
     reserva.forEach(function (i) { subtotal += i.precio * i.cantidad; });
@@ -211,16 +204,15 @@ $(document).ready(function () {
     const total = subtotal - descuento;
     const cantidadTotal = reserva.reduce(function (a, b) { return a + b.cantidad; }, 0);
 
-    $('#subtotal').text('Bs ' + subtotal.toFixed(2));
-    $('#descuento').text('- Bs ' + descuento.toFixed(2));
-    $('#total').text('Bs ' + total.toFixed(2));
-    $('#contadorPanel').text(cantidadTotal);
+    if ($('#subtotal').length) $('#subtotal').text('Bs ' + subtotal.toFixed(2));
+    if ($('#descuento').length) $('#descuento').text('- Bs ' + descuento.toFixed(2));
+    if ($('#total').length) $('#total').text('Bs ' + total.toFixed(2));
+    if ($('#contadorPanel').length) $('#contadorPanel').text(cantidadTotal);
     $('#contadorReserva').text(cantidadTotal);
 
     localStorage.setItem('reserva', JSON.stringify(reserva));
   }
 
-  /* ---------- T05 / HU05: Ajustar cantidades ---------- */
   $(document).on('click', '.mas', function () {
     const i = $(this).closest('.item-reserva').data('index');
     if (reserva[i].cantidad < reserva[i].cupos) {
@@ -244,9 +236,40 @@ $(document).ready(function () {
     renderReserva();
   });
 
-  /* ---------- Inicializar ---------- */
-  renderReserva();
+  /* ---------- Confirmar y Vaciar reserva ---------- */
+  $(document).on('click', '#btnVaciarReserva', function () {
+    if (reserva.length === 0) {
+      mostrarToast('Tu reserva ya esta vacia', 'warn');
+      return;
+    }
+    reserva = [];
+    localStorage.setItem('reserva', JSON.stringify(reserva));
+    renderReserva();
+    $('#mensajeConfirmacion').addClass('oculto').empty();
+    mostrarToast('Reserva vaciada', 'ok');
+  });
 
+  $(document).on('click', '#btnConfirmarReserva', function () {
+    if (reserva.length === 0) {
+      mostrarToast('Agrega al menos un servicio antes de confirmar', 'warn');
+      return;
+    }
+
+    const totalTexto = $('#total').text();
+    const cantidadTotal = reserva.reduce(function (a, b) { return a + b.cantidad; }, 0);
+
+    const html =
+      '<h3><i class="bi bi-check-circle-fill"></i> ¡Reserva confirmada!</h3>' +
+      '<p>Gracias por tu reserva. Hemos registrado <strong>' + cantidadTotal +
+      '</strong> item(s) por un total de <strong>' + totalTexto + '</strong>.</p>' +
+      '<p>Nos pondremos en contacto contigo para coordinar el pago y la fecha.</p>';
+
+    $('#mensajeConfirmacion').removeClass('oculto').html(html);
+    mostrarToast('¡Reserva confirmada!', 'ok');
+  });
+
+  /* ---------- Inicializar reserva en la página actual ---------- */
+  renderReserva();
 
   // CARRUSEL 
   const $heroCarousel = $('#heroCarousel');
@@ -275,7 +298,6 @@ $(document).ready(function () {
     function siguiente() { mostrarSlide(actual + 1); }
     function anterior()  { mostrarSlide(actual - 1); }
 
-    // Eventos de botones
     $('#nextSlide').on('click', function () {
       siguiente();
       reiniciarAuto();
@@ -286,13 +308,11 @@ $(document).ready(function () {
       reiniciarAuto();
     });
 
-    // Evento en indicadores
     $indicadores.on('click', function () {
       mostrarSlide($(this).data('index'));
       reiniciarAuto();
     });
 
-    // Auto-avance cada 5 segundos
     function iniciarAuto() {
       intervalo = setInterval(siguiente, 5000);
     }
@@ -310,5 +330,3 @@ $(document).ready(function () {
   $('#contadorReserva').text(totalHeader);
 
 });
-
-

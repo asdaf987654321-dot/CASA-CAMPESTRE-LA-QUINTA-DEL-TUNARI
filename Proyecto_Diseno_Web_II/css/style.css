@@ -46,7 +46,7 @@ body {
 
 .grid-servicios {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
   gap: 1.2rem;
 }
 
@@ -707,4 +707,146 @@ body {
 .footer-social a:hover {
   color: #8bc34a;
   transform: scale(1.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilo base del bloque CONTÁCTANOS */
+#contactanos {
+  transition: background-color .3s ease, color .3s ease, box-shadow .3s ease;
+  border-radius: 10px;
+  padding: .5rem .7rem;
+}
+
+/* Animación de prendido y apagado (parpadeo suave) */
+@keyframes parpadeoContacto {
+  0%   { background-color: transparent; color: #e8f5e9; box-shadow: none; }
+  25%  { background-color: #2e7d32; color: #fff; box-shadow: 0 0 12px rgba(46,125,50,.6); }
+  50%  { background-color: transparent; color: #e8f5e9; box-shadow: none; }
+  75%  { background-color: #2e7d32; color: #fff; box-shadow: 0 0 12px rgba(46,125,50,.6); }
+  100% { background-color: transparent; color: #e8f5e9; box-shadow: none; }
+}
+
+/* ===== LOGOS DE CONTÁCTANOS ===== */
+.contacto-logos {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-top: .4rem;
+}
+
+.contacto-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #2e7d32;        /* fondo verde como el que se ve a la derecha */
+  color: #fff;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.contacto-logo:hover {
+  background: #8bc34a;        /* verde claro al pasar el mouse */
+  color: #1b4332;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+}
+
+/* Se activa cuando se hace clic en el enlace (#contactanos) */
+#contactanos:target {
+  animation: parpadeoContacto 1.2s ease-in-out 4;
+}
+#contactanos:target {
+  animation: parpadeoContacto 1.5s ease-in-out 2;
+}
+/* ===== ACCIONES DE RESERVA ===== */
+.reserva-acciones {
+  display: flex;
+  gap: .8rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.btn-confirmar {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: .6rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn-confirmar:hover { background: #1b5e20; transform: translateY(-2px); }
+
+.btn-vaciar {
+  background: #fff;
+  color: #d32f2f;
+  border: 1px solid #d32f2f;
+  padding: .6rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn-vaciar:hover { background: #d32f2f; color: #fff; }
+
+.confirmacion {
+  margin-top: 1.2rem;
+  background: #e8f5e9;
+  border-left: 5px solid #2e7d32;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  color: #1b4332;
+}
+.confirmacion h3 {
+  font-size: 1.1rem;
+  margin-bottom: .4rem;
+  color: #1b5e20;
+}
+.confirmacion h3 i { color: #2e7d32; }
+.confirmacion.oculto { display: none; }
+
+/* ===== FORZAR ESTILO DEL BOTÓN MI RESERVA SOBRE BOOTSTRAP ===== */
+.btn-reserva-header {
+  background: #1b5e20 !important;
+  color: #fff !important;
+  border: 1px solid #4caf50 !important;
+  border-radius: 24px !important;
+  padding: .45rem .95rem !important;
+  font-size: .85rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .4rem !important;
+  text-decoration: none !important;
+  transition: background .2s, transform .1s;
+}
+
+.btn-reserva-header:hover {
+  background: #2e7d32 !important;
+  color: #fff !important;
+}
+
+.btn-reserva-header i,
+.btn-reserva-header .bi-cart3 {
+  font-size: 1.05rem !important;
+  color: #fff !important;
+  display: inline-block !important;
+}
+
+.btn-reserva-header .badge {
+  background: #fff !important;
+  color: #1b5e20 !important;
+  font-weight: 700 !important;
+  font-size: .75rem !important;
+  padding: .2rem .5rem !important;
+  border-radius: 999px !important;
+  margin-left: 2px !important;
 }
